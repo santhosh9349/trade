@@ -1,0 +1,25 @@
+{
+  "tickers": {
+    "NVDA": "NVIDIA",
+    "MRVL": "Marvell",
+    "MU": "Micron",
+    "SNDK": "Sandisk",
+    "ALAB": "Astera Labs",
+    "CRDO": "Credo",
+    "AAOI": "Applied Optoelectronics",
+    "NBIS": "Nebius",
+    "IREN": "IREN",
+    "ORCL": "Oracle",
+    "SNOW": "Snowflake",
+    "GTLB": "GitLab",
+    "BE": "Bloom Energy"
+  },
+  "themes": [
+    { "id": "ai-compute", "name": "AI chips and custom silicon", "tickers": ["NVDA", "MRVL"] },
+    { "id": "memory", "name": "Memory and storage", "tickers": ["MU", "SNDK"] },
+    { "id": "networking", "name": "Networking and optics", "tickers": ["ALAB", "CRDO", "AAOI", "MRVL"] },
+    { "id": "ai-cloud", "name": "AI cloud", "tickers": ["NBIS", "IREN", "ORCL"] },
+    { "id": "software", "name": "Software", "tickers": ["SNOW", "GTLB"] },
+    { "id": "power", "name": "Power", "tickers": ["BE"] }
+  ]
+}
