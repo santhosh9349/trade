@@ -21,7 +21,7 @@ const MARKET_ROWS = [
 ];
 
 const app = document.getElementById("app");
-const state = { events: [], themes: null, prices: null, series: {}, month: null, error: null };
+const state = { events: [], themes: null, stocks: null, prices: null, series: {}, month: null, error: null };
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -217,7 +217,39 @@ function tickerStats(sym) {
 function renderStocks(sym) {
   if (sym) return renderTicker(sym);
   const { themes, tickers } = state.themes;
-  app.innerHTML = `<h1>Themes and stocks</h1>
+  const stocks = state.stocks.stocks;
+  const sectors = [...new Set(stocks.map((stock) => stock.sector).filter(Boolean))].sort();
+  const matches = (stock) => {
+    const query = (state.stockQuery || "").trim().toLowerCase();
+    return (!query || `${stock.ticker} ${stock.company}`.toLowerCase().includes(query))
+      && (!state.stockSector || stock.sector === state.stockSector)
+      && (!state.stockTier || stock.tier === state.stockTier);
+  };
+  const stockCards = stocks
+    .map((stock) => {
+      const st = tickerStats(stock.ticker);
+      const ratio = stock.percentOfIntrinsicValue == null
+        ? "IV n/a"
+        : `${(stock.percentOfIntrinsicValue * 100).toFixed(0)}% of IV`;
+      return `<a class="tk stock-card"${matches(stock) ? "" : " hidden"} href="#stocks/${esc(stock.ticker)}">
+        <div class="top"><strong>${esc(stock.ticker)}</strong><span class="score">${esc(stock.score)}</span></div>
+        <div class="nm stock-name">${esc(stock.company)}</div>
+        <div class="stock-meta"><span class="tier">${esc(stock.tier)}</span><span>${esc(ratio)}</span></div>
+        <div class="sub">${esc(stock.sector || stock.type)}${st ? ` · ${st.last.toFixed(2)} ${pctText(st.d1)}` : " · no price data yet"}</div>
+      </a>`;
+    })
+    .join("");
+  app.innerHTML = `<h1>Stocks</h1>
+    <p class="note">Scores and valuation ratios are the source author's snapshot from ${esc(longDate(state.stocks.snapshotDate))}; prices update separately.</p>
+    <p><a href="${BASE}data/${encodeURIComponent(state.stocks.sourceWorkbook)}" download>Download the original workbook ↗</a></p>
+    <div class="stock-filters">
+      <label>Search <input id="stock-search" type="search" value="${esc(state.stockQuery || "")}" placeholder="Ticker or company"></label>
+      <label>Sector <select id="stock-sector"><option value="">All sectors</option>${sectors.map((sector) => `<option value="${esc(sector)}"${state.stockSector === sector ? " selected" : ""}>${esc(sector)}</option>`).join("")}</select></label>
+      <label>Rating <select id="stock-tier"><option value="">All ratings</option>${["Buy zone", "Near buy", "Neutral", "Weak"].map((tier) => `<option value="${tier}"${state.stockTier === tier ? " selected" : ""}>${tier}</option>`).join("")}</select></label>
+    </div>
+    <p class="note" id="stock-count">${stocks.filter(matches).length} of ${stocks.length} stocks</p>
+    <div class="tickers stock-list">${stockCards}${stocks.some(matches) ? "" : `<p class="empty">No stocks match those filters.</p>`}</div>
+    <h2 class="theme-heading">Theme watchlists</h2>
     ${themes
       .map(
         (th) => `<section class="theme"><h2>${esc(th.name)}</h2><div class="tickers">
@@ -234,16 +266,47 @@ function renderStocks(sym) {
     </div></section>`
       )
       .join("")}
-    <p class="note">Prices are daily closes. Tickers with no data fill in after the next scheduled price update.</p>`;
+    <p class="note">Prices are daily closes. New ticker prices are fetched during the next scheduled update.</p>`;
+  const search = document.getElementById("stock-search");
+  const sector = document.getElementById("stock-sector");
+  const tier = document.getElementById("stock-tier");
+  const updateStockList = () => {
+    state.stockQuery = search.value;
+    state.stockSector = sector.value;
+    state.stockTier = tier.value;
+    const visible = stocks.filter(matches);
+    const visibleTickers = new Set(visible.map((stock) => stock.ticker));
+    document.getElementById("stock-count").textContent = `${visible.length} of ${stocks.length} stocks`;
+    document.querySelectorAll(".stock-card").forEach((card) => {
+      card.hidden = !visibleTickers.has(card.getAttribute("href").slice("#stocks/".length));
+    });
+    const list = document.querySelector(".stock-list");
+    const empty = list.querySelector(".empty");
+    if (visible.length && empty) empty.remove();
+    if (!visible.length && !empty) list.insertAdjacentHTML("beforeend", `<p class="empty">No stocks match those filters.</p>`);
+  };
+  search.addEventListener("input", updateStockList);
+  sector.addEventListener("change", updateStockList);
+  tier.addEventListener("change", updateStockList);
 }
 
 function renderTicker(sym) {
-  const name = state.themes.tickers[sym] || sym;
+  const stock = state.stocks.stocks.find((item) => item.ticker === sym);
+  const name = stock?.company || state.themes.tickers[sym] || sym;
   const st = tickerStats(sym);
   const evs = state.events.filter((e) => (e.tickers || []).includes(sym)).sort((a, b) => b.date.localeCompare(a.date));
+  const rating = stock
+    ? `<section class="card rating">
+        <div class="stock-meta"><strong>Snapshot score ${esc(stock.score)}</strong><span class="tier">${esc(stock.tier)}</span></div>
+        <p>${esc(stock.sector)}${stock.industry ? ` · ${esc(stock.industry)}` : ""}${stock.percentOfIntrinsicValue == null ? "" : ` · ${Math.round(stock.percentOfIntrinsicValue * 100)}% of IV`}</p>
+        <p class="sub">Valuation ${esc(stock.valuation ?? "n/a")}/20 · Growth ${esc(stock.growth ?? "n/a")}/20 · Moat ${esc(stock.moat ?? "n/a")}/20 · Execution risk ${esc(stock.executionRisk ?? "n/a")}/10 · Economy ${esc(stock.economy ?? "n/a")}/30</p>
+        <p class="note">Source author's ratings; snapshot ${esc(state.stocks.snapshotDate)}. Not independent analysis or trade advice.</p>
+      </section>`
+    : "";
   app.innerHTML = `
     <p class="back"><a href="#stocks">‹ All stocks</a></p>
     <h1>${esc(sym)} <small>${esc(name)}</small></h1>
+    ${rating}
     ${st ? `<div class="big"><div class="px">${st.last.toFixed(2)} ${pctText(st.d1)}</div>${sparkline(st.s, 120)}<div class="sub">as of ${esc(st.asof)} close · 5d ${pctText(st.d5)} · 1m ${pctText(st.d21)}</div></div>` : `<p class="empty">No price data yet for ${esc(sym)}. It is in the daily update list, so it appears after the next run.</p>`}
     <h2>Events</h2>
     ${evs.length ? evs.map(eventCard).join("") : `<p class="empty">No events recorded for ${esc(sym)} yet. Add one on the <a href="#about">Add data</a> page.</p>`}`;
@@ -283,7 +346,7 @@ function renderAbout() {
     </section>
     <section class="card">
       <h3>Add a stock or theme</h3>
-      <p>Edit <a href="https://github.com/${REPO}/edit/main/public/data/themes.json" target="_blank" rel="noopener noreferrer">themes.json ↗</a>. Prices for a new ticker are fetched automatically on the next update (the symbol must match Yahoo Finance).</p>
+      <p>Edit <a href="https://github.com/${REPO}/edit/main/public/data/themes.json" target="_blank" rel="noopener noreferrer">themes.json ↗</a> for theme watchlists. The scored stock list and its original workbook are in <code>public/data/stocks.json</code> and <code>public/data/Stock_Sheet_Rich.xlsx</code>. Prices for listed tickers are fetched automatically on the next update.</p>
     </section>
     <section class="card">
       <h3>Price data</h3>
@@ -321,9 +384,10 @@ async function load() {
     return r.json();
   };
   try {
-    const [events, themes, prices] = await Promise.all([get("events.json"), get("themes.json"), get("prices.json")]);
+    const [events, themes, stocks, prices] = await Promise.all([get("events.json"), get("themes.json"), get("stocks.json"), get("prices.json")]);
     state.events = events;
     state.themes = themes;
+    state.stocks = stocks;
     state.prices = prices;
     for (const [k, v] of Object.entries(prices.series || {})) state.series[k] = toSeries(v);
   } catch (e) {

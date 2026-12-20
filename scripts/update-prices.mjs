@@ -1,17 +1,22 @@
 // Fetches daily closes and merges them into public/data/prices.json.
-// Symbols = market indices below + every ticker listed in public/data/themes.json.
+// Symbols = market indices below + theme tickers + the scored stock list.
 // Source: Yahoo Finance's unofficial chart endpoint (no key needed, no guarantees; see README).
 import fs from "node:fs";
 
 const PRICES = new URL("../public/data/prices.json", import.meta.url);
 const THEMES = new URL("../public/data/themes.json", import.meta.url);
+const STOCKS = new URL("../public/data/stocks.json", import.meta.url);
 
 // key used in prices.json -> Yahoo symbol
 const INDICES = { SPX: "^GSPC", IXIC: "^IXIC", NDX: "^NDX", VIX: "^VIX" };
 
 const themes = JSON.parse(fs.readFileSync(THEMES, "utf8"));
+const stocks = JSON.parse(fs.readFileSync(STOCKS, "utf8"));
 const symbols = { ...INDICES };
 for (const t of Object.keys(themes.tickers)) symbols[t] = t;
+for (const stock of stocks.stocks) {
+  symbols[stock.ticker] = stock.ticker === "BRK.B" ? "BRK-B" : stock.ticker;
+}
 
 const store = JSON.parse(fs.readFileSync(PRICES, "utf8"));
 store.series ||= {};

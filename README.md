@@ -8,6 +8,8 @@ Live site: https://santhosh9349.github.io/trade/
 
 - `public/data/events.json` - the events. Edit this to add more.
 - `public/data/themes.json` - themes and tickers.
+- `public/data/stocks.json` - the 75-stock scoring snapshot transcribed from the workbook; the Stocks page can search and filter it.
+- `public/data/Stock_Sheet_Rich.xlsx` - the original scoring workbook, also downloadable from the Stocks page. The ratings are a dated source-author snapshot, not live analysis or trade advice.
 - `public/data/prices.json` - daily closes. Updated by a weekday GitHub Action.
 - `src/reactions.js` - turns closes into reactions. The browser calculates them, so a new event gets numbers automatically.
 - `scripts/update-prices.mjs` - fetches closes from Yahoo Finance's unofficial chart endpoint. It is not an official API and can be rate-limited; if it fails, the site keeps working from the last saved prices.
