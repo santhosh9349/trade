@@ -1,25 +1,2818 @@
 {
-  "tickers": {
-    "NVDA": "NVIDIA",
-    "MRVL": "Marvell",
-    "MU": "Micron",
-    "SNDK": "Sandisk",
-    "ALAB": "Astera Labs",
-    "CRDO": "Credo",
-    "AAOI": "Applied Optoelectronics",
-    "NBIS": "Nebius",
-    "IREN": "IREN",
-    "ORCL": "Oracle",
-    "SNOW": "Snowflake",
-    "GTLB": "GitLab",
-    "BE": "Bloom Energy"
+ "updated": "2026-12-20",
+ "themes": [
+  {
+   "id": "ai-compute-and-custom-silicon",
+   "name": "AI Compute & Custom Silicon",
+   "maturity": "Established",
+   "etfs": [
+    "SMH",
+    "SOXX"
+   ],
+   "tickers": [
+    "NVDA",
+    "AVGO",
+    "AMD",
+    "CBRS",
+    "QCOM",
+    "INTC",
+    "ARM",
+    "LSCC",
+    "AIP"
+   ]
   },
-  "themes": [
-    { "id": "ai-compute", "name": "AI chips and custom silicon", "tickers": ["NVDA", "MRVL"] },
-    { "id": "memory", "name": "Memory and storage", "tickers": ["MU", "SNDK"] },
-    { "id": "networking", "name": "Networking and optics", "tickers": ["ALAB", "CRDO", "AAOI", "MRVL"] },
-    { "id": "ai-cloud", "name": "AI cloud", "tickers": ["NBIS", "IREN", "ORCL"] },
-    { "id": "software", "name": "Software", "tickers": ["SNOW", "GTLB"] },
-    { "id": "power", "name": "Power", "tickers": ["BE"] }
-  ]
+  {
+   "id": "foundry-and-semi-equipment",
+   "name": "Foundry & Semi Equipment",
+   "maturity": "Established",
+   "etfs": [
+    "SMH",
+    "SOXX"
+   ],
+   "tickers": [
+    "TSM",
+    "ASML",
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "AEHR",
+    "TSEM",
+    "PLAB"
+   ]
+  },
+  {
+   "id": "memory-and-storage",
+   "name": "Memory & Storage",
+   "maturity": "Established",
+   "etfs": [
+    "SOXX",
+    "SMH"
+   ],
+   "tickers": [
+    "MU",
+    "SNDK",
+    "STX",
+    "WDC",
+    "P",
+    "RMBS",
+    "SIMO",
+    "MRAM"
+   ]
+  },
+  {
+   "id": "ai-networking-and-optics",
+   "name": "AI Networking & Optics",
+   "maturity": "Established",
+   "etfs": [
+    "SMH",
+    "AIQ"
+   ],
+   "tickers": [
+    "ANET",
+    "MRVL",
+    "LITE",
+    "COHR",
+    "CIEN",
+    "ALAB",
+    "CRDO",
+    "FN",
+    "AAOI",
+    "NOK",
+    "POET",
+    "LASR",
+    "RFIL"
+   ]
+  },
+  {
+   "id": "neoclouds-and-ai-data-centres",
+   "name": "Neoclouds & AI Data Centres",
+   "maturity": "Emerging",
+   "etfs": [
+    "DTCR",
+    "AIQ"
+   ],
+   "tickers": [
+    "ORCL",
+    "CRWV",
+    "NBIS",
+    "IREN",
+    "EQIX",
+    "DLR",
+    "APLD",
+    "HUT",
+    "CIFR",
+    "WULF",
+    "CORZ"
+   ]
+  },
+  {
+   "id": "ai-servers-and-hardware",
+   "name": "AI Servers & Hardware",
+   "maturity": "Established",
+   "etfs": [
+    "AIQ",
+    "SMH"
+   ],
+   "tickers": [
+    "DELL",
+    "SMCI",
+    "CLS",
+    "HPE",
+    "PENG"
+   ]
+  },
+  {
+   "id": "ai-power-and-electrification",
+   "name": "AI Power & Electrification",
+   "maturity": "Emerging",
+   "etfs": [
+    "GRID"
+   ],
+   "tickers": [
+    "VRT",
+    "GEV",
+    "ETN",
+    "PWR",
+    "BE",
+    "CEG",
+    "VST",
+    "TLN",
+    "NVT",
+    "NVTS",
+    "PLPC"
+   ]
+  },
+  {
+   "id": "nuclear-and-uranium",
+   "name": "Nuclear & Uranium",
+   "maturity": "Emerging",
+   "etfs": [
+    "URA",
+    "NLR"
+   ],
+   "tickers": [
+    "CCJ",
+    "OKLO",
+    "SMR",
+    "LEU",
+    "NNE",
+    "UEC",
+    "UUUU",
+    "BWXT",
+    "EU",
+    "URG",
+    "ASPI",
+    "LTBR"
+   ]
+  },
+  {
+   "id": "mega-cap-platforms",
+   "name": "Mega-Cap Platforms",
+   "maturity": "Established",
+   "etfs": [
+    "MAGS"
+   ],
+   "tickers": [
+    "MSFT",
+    "GOOG",
+    "AMZN",
+    "META",
+    "AAPL"
+   ]
+  },
+  {
+   "id": "software-data-and-devops",
+   "name": "Software - Data & DevOps",
+   "maturity": "Established",
+   "etfs": [
+    "IGV"
+   ],
+   "tickers": [
+    "PLTR",
+    "SNOW",
+    "DDOG",
+    "NOW",
+    "APP",
+    "MDB",
+    "CRM",
+    "ADBE",
+    "SHOP",
+    "GTLB",
+    "DOCN",
+    "SOUN",
+    "INOD",
+    "IOT",
+    "FSLY",
+    "BBAI"
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity",
+   "maturity": "Established",
+   "etfs": [
+    "CIBR",
+    "HACK"
+   ],
+   "tickers": [
+    "PANW",
+    "CRWD",
+    "FTNT",
+    "NET",
+    "ZS",
+    "OKTA",
+    "CHKP",
+    "S",
+    "RBRK",
+    "SAIL",
+    "VRNS",
+    "TENB",
+    "QLYS",
+    "RPD",
+    "AVPT"
+   ]
+  },
+  {
+   "id": "core-index-and-thematic-etfs",
+   "name": "Core Index & Thematic ETFs",
+   "maturity": "Established",
+   "etfs": [],
+   "tickers": [
+    "VOO",
+    "QQQ",
+    "SMH",
+    "IWM"
+   ]
+  },
+  {
+   "id": "cash-and-bonds",
+   "name": "Cash & Bonds",
+   "maturity": "Established",
+   "etfs": [],
+   "tickers": [
+    "SGOV",
+    "BLV"
+   ]
+  },
+  {
+   "id": "banks-and-brokers",
+   "name": "Banks & Brokers",
+   "maturity": "Established",
+   "etfs": [
+    "XLF",
+    "KBE"
+   ],
+   "tickers": [
+    "JPM",
+    "BAC",
+    "GS",
+    "MS",
+    "WFC",
+    "C",
+    "SCHW",
+    "IBKR",
+    "TBBK",
+    "CUBI"
+   ]
+  },
+  {
+   "id": "payments-and-consumer-finance",
+   "name": "Payments & Consumer Finance",
+   "maturity": "Established",
+   "etfs": [
+    "FINX",
+    "XLF"
+   ],
+   "tickers": [
+    "V",
+    "MA",
+    "AXP",
+    "COF",
+    "NU",
+    "SOFI",
+    "PYPL",
+    "AFRM",
+    "TOST",
+    "RELY",
+    "UPST",
+    "SEZL",
+    "DAVE",
+    "DLO",
+    "PAY",
+    "MQ",
+    "FLYW"
+   ]
+  },
+  {
+   "id": "crypto-and-digital-assets",
+   "name": "Crypto & Digital Assets",
+   "maturity": "Emerging",
+   "etfs": [
+    "IBIT"
+   ],
+   "tickers": [
+    "COIN",
+    "HOOD",
+    "CRCL",
+    "GLXY",
+    "FIGR",
+    "MSTR",
+    "BLSH",
+    "ETOR",
+    "GEMI",
+    "BTGO"
+   ]
+  },
+  {
+   "id": "insurance-and-conglomerates",
+   "name": "Insurance & Conglomerates",
+   "maturity": "Established",
+   "etfs": [
+    "KIE"
+   ],
+   "tickers": [
+    "BRK.B",
+    "PGR",
+    "CB",
+    "KNSL",
+    "LMND",
+    "ROOT",
+    "HIPO"
+   ]
+  },
+  {
+   "id": "healthcare-and-obesity",
+   "name": "Healthcare & Obesity",
+   "maturity": "Established",
+   "etfs": [
+    "XLV",
+    "IBB"
+   ],
+   "tickers": [
+    "LLY",
+    "NVO",
+    "UNH",
+    "HIMS",
+    "VKTX",
+    "GPCR",
+    "KLRA",
+    "MBX",
+    "ALT",
+    "BIOA",
+    "SKYE"
+   ]
+  },
+  {
+   "id": "consumer-and-retail",
+   "name": "Consumer & Retail",
+   "maturity": "Established",
+   "etfs": [
+    "XLP",
+    "XRT"
+   ],
+   "tickers": [
+    "COST",
+    "WMT",
+    "HD",
+    "TJX",
+    "NKE",
+    "SBUX",
+    "CELH",
+    "ONON",
+    "CAVA",
+    "BROS",
+    "ELF",
+    "ODD"
+   ]
+  },
+  {
+   "id": "media-and-streaming",
+   "name": "Media & Streaming",
+   "maturity": "Established",
+   "etfs": [
+    "XLC"
+   ],
+   "tickers": [
+    "NFLX",
+    "SPOT",
+    "DIS",
+    "RDDT",
+    "FUBO",
+    "AMCX",
+    "CURI"
+   ]
+  },
+  {
+   "id": "ev-autonomy-and-mobility",
+   "name": "EV - Autonomy & Mobility",
+   "maturity": "Emerging",
+   "etfs": [
+    "DRIV"
+   ],
+   "tickers": [
+    "TSLA",
+    "UBER",
+    "PONY",
+    "WRD",
+    "MBLY",
+    "AUR",
+    "SERV",
+    "JOBY",
+    "ACHR",
+    "BETA",
+    "EVEX",
+    "EVTL",
+    "QS",
+    "SLDP",
+    "SES",
+    "AEVA",
+    "INVZ",
+    "HSAI",
+    "EH"
+   ]
+  },
+  {
+   "id": "robotics-and-physical-ai",
+   "name": "Robotics & Physical AI",
+   "maturity": "Emerging",
+   "etfs": [
+    "BOTZ",
+    "ROBO"
+   ],
+   "tickers": [
+    "ISRG",
+    "TER",
+    "ROK",
+    "SYM",
+    "OUST",
+    "RR",
+    "VPG",
+    "KSCP",
+    "GFAI"
+   ]
+  },
+  {
+   "id": "transport-and-logistics",
+   "name": "Transport & Logistics",
+   "maturity": "Established",
+   "etfs": [
+    "IYT",
+    "JETS"
+   ],
+   "tickers": [
+    "FDX",
+    "UPS",
+    "DAL",
+    "UNP",
+    "ODFL",
+    "SAIA",
+    "XPO",
+    "ZIM",
+    "ARCB",
+    "HUBG",
+    "SBLK",
+    "FWRD",
+    "SHIP"
+   ]
+  },
+  {
+   "id": "energy-oil-and-gas",
+   "name": "Energy (Oil & Gas)",
+   "maturity": "Established",
+   "etfs": [
+    "XLE"
+   ],
+   "tickers": [
+    "XOM",
+    "CVX",
+    "COP",
+    "LNG",
+    "NEXT",
+    "KGS",
+    "MTDR",
+    "CRGY",
+    "TDW",
+    "TTI"
+   ]
+  },
+  {
+   "id": "china-internet",
+   "name": "China Internet",
+   "maturity": "Established",
+   "etfs": [
+    "KWEB"
+   ],
+   "tickers": [
+    "BABA",
+    "PDD",
+    "JD",
+    "BIDU",
+    "KC",
+    "VNET",
+    "API",
+    "TUYA"
+   ]
+  },
+  {
+   "id": "space-and-defence",
+   "name": "Space & Defence",
+   "maturity": "Emerging",
+   "etfs": [
+    "UFO",
+    "ARKX",
+    "ITA",
+    "WARP"
+   ],
+   "tickers": [
+    "SPCX",
+    "RKLB",
+    "ASTS",
+    "PL",
+    "FLY",
+    "LUNR",
+    "VOYG",
+    "RDW",
+    "LMT",
+    "RTX",
+    "KTOS",
+    "AVAV",
+    "KRMN",
+    "SPIR",
+    "BKSY",
+    "SATL",
+    "ONDS",
+    "SIDU",
+    "MNTS",
+    "YSS"
+   ]
+  },
+  {
+   "id": "quantum-computing",
+   "name": "Quantum Computing",
+   "maturity": "Emerging",
+   "etfs": [
+    "QTUM"
+   ],
+   "tickers": [
+    "IONQ",
+    "QNT",
+    "IBM",
+    "RGTI",
+    "QBTS",
+    "INFQ",
+    "XNDU",
+    "QUBT",
+    "HQ",
+    "ARQQ"
+   ]
+  },
+  {
+   "id": "gold-and-precious-metals",
+   "name": "Gold & Precious Metals",
+   "maturity": "Established",
+   "etfs": [
+    "GLD",
+    "SLV",
+    "GDX"
+   ],
+   "tickers": [
+    "NEM",
+    "AEM",
+    "WPM",
+    "PAAS",
+    "CDE",
+    "HL",
+    "EXK",
+    "FSM",
+    "AG",
+    "ASM"
+   ]
+  }
+ ],
+ "tickers": {
+  "NVDA": {
+   "name": "NVIDIA",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AVGO": {
+   "name": "Broadcom",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AMD": {
+   "name": "Advanced Micro Devices",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CBRS": {
+   "name": "Cerebras Systems",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Wafer-scale inference chips; IPO May 2026 with an OpenAI contract; recent listing",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "QCOM": {
+   "name": "Qualcomm",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "INTC": {
+   "name": "Intel",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "ARM": {
+   "name": "Arm Holdings",
+   "cap": "Large",
+   "source": "idea",
+   "note": "CPU IP licensed into phones, data centre and edge AI; asset-light royalty model",
+   "ex": "Nasdaq"
+  },
+  "LSCC": {
+   "name": "Lattice Semiconductor",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Low-power FPGAs for AI infrastructure, industrial and auto",
+   "ex": "Nasdaq"
+  },
+  "AIP": {
+   "name": "Arteris",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Network-on-chip IP used by chip designers",
+   "ex": "Nasdaq"
+  },
+  "TSM": {
+   "name": "Taiwan Semiconductor Mfg.",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "ASML": {
+   "name": "ASML Holding",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AMAT": {
+   "name": "Applied Materials",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "LRCX": {
+   "name": "Lam Research",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Etch/deposition leader; leveraged to leading-edge and memory capex",
+   "ex": "Nasdaq"
+  },
+  "KLAC": {
+   "name": "KLA Corp",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Process-control leader",
+   "ex": "Nasdaq"
+  },
+  "AEHR": {
+   "name": "Aehr Test Systems",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Burn-in test for AI/SiC chips; high-risk",
+   "ex": "Nasdaq"
+  },
+  "TSEM": {
+   "name": "Tower Semiconductor",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Specialty foundry incl. silicon photonics",
+   "ex": "Nasdaq"
+  },
+  "PLAB": {
+   "name": "Photronics",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Photomasks for chipmaking",
+   "ex": "Nasdaq"
+  },
+  "MU": {
+   "name": "Micron Technology",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "SNDK": {
+   "name": "Sandisk",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "STX": {
+   "name": "Seagate Technology",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "WDC": {
+   "name": "Western Digital",
+   "cap": "Large",
+   "source": "idea",
+   "note": "HDD pure-play after the flash spin-off; AI data storage demand",
+   "ex": "Nasdaq"
+  },
+  "P": {
+   "name": "Everpure (formerly Pure Storage)",
+   "cap": "Large",
+   "source": "idea",
+   "note": "All-flash storage for AI data pipelines; renamed from Pure Storage and moved from ticker PSTG to P in 2026",
+   "ex": "NYSE"
+  },
+  "RMBS": {
+   "name": "Rambus",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Memory-interface chips and IP",
+   "ex": "Nasdaq"
+  },
+  "SIMO": {
+   "name": "Silicon Motion",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "NAND flash controllers; benefits directly from Sandisk volume",
+   "ex": "Nasdaq"
+  },
+  "MRAM": {
+   "name": "Everspin Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "MRAM memory for industrial and space use",
+   "ex": "Nasdaq"
+  },
+  "ANET": {
+   "name": "Arista Networks",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "MRVL": {
+   "name": "Marvell Technology",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "LITE": {
+   "name": "Lumentum",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Lasers/optics for AI interconnect; Nvidia took a $2B stake in 2026",
+   "ex": "Nasdaq"
+  },
+  "COHR": {
+   "name": "Coherent",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Optical transceivers and lasers; Nvidia took a $2B stake in 2026",
+   "ex": "NYSE"
+  },
+  "CIEN": {
+   "name": "Ciena",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Optical transport and data-centre interconnect",
+   "ex": "NYSE"
+  },
+  "ALAB": {
+   "name": "Astera Labs",
+   "cap": "Large",
+   "source": "holding",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "CRDO": {
+   "name": "Credo Technology",
+   "cap": "Large",
+   "source": "holding",
+   "ex": "Nasdaq"
+  },
+  "FN": {
+   "name": "Fabrinet",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Contract manufacturer of optical modules for AI networking",
+   "ex": "NYSE"
+  },
+  "AAOI": {
+   "name": "Applied Optoelectronics",
+   "cap": "Large",
+   "source": "holding",
+   "ex": "Nasdaq"
+  },
+  "NOK": {
+   "name": "Nokia",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Optical and IP networking; AI data-centre interconnect push",
+   "ex": "NYSE"
+  },
+  "POET": {
+   "name": "POET Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Optical interposer platform",
+   "ex": "Nasdaq"
+  },
+  "LASR": {
+   "name": "nLight",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Lasers for defence and industrial",
+   "ex": "Nasdaq"
+  },
+  "RFIL": {
+   "name": "RF Industries",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Micro-cap cable and connectivity for data centres",
+   "ex": "Nasdaq"
+  },
+  "ORCL": {
+   "name": "Oracle",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "CRWV": {
+   "name": "CoreWeave",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "NBIS": {
+   "name": "Nebius Group",
+   "cap": "Large",
+   "source": "holding",
+   "ex": "Nasdaq"
+  },
+  "IREN": {
+   "name": "IREN Ltd",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "EQIX": {
+   "name": "Equinix",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Data-centre REIT; interconnection leader",
+   "ex": "Nasdaq"
+  },
+  "DLR": {
+   "name": "Digital Realty",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Data-centre REIT; hyperscale leasing",
+   "ex": "NYSE"
+  },
+  "APLD": {
+   "name": "Applied Digital",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "AI/HPC data-centre hosting; customer concentration risk",
+   "ex": "Nasdaq"
+  },
+  "HUT": {
+   "name": "Hut 8",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Bitcoin miner pivoting to AI/HPC hosting",
+   "ex": "Nasdaq"
+  },
+  "CIFR": {
+   "name": "Cipher Mining",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Bitcoin miner pivoting to AI/HPC hosting",
+   "ex": "Nasdaq"
+  },
+  "WULF": {
+   "name": "TeraWulf",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Bitcoin miner turned AI/HPC host",
+   "ex": "Nasdaq"
+  },
+  "CORZ": {
+   "name": "Core Scientific",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "AI/HPC hosting; formerly bitcoin mining",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "DELL": {
+   "name": "Dell Technologies",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "SMCI": {
+   "name": "Super Micro Computer",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CLS": {
+   "name": "Celestica",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "HPE": {
+   "name": "Hewlett Packard Enterprise",
+   "cap": "Large",
+   "source": "idea",
+   "note": "AI servers plus networking after the Juniper deal; steadier, slower growth",
+   "ex": "NYSE"
+  },
+  "PENG": {
+   "name": "Penguin Solutions",
+   "cap": "Small",
+   "source": "idea",
+   "note": "AI infrastructure integrator, Nvidia AI Factory partner; deep-value angle",
+   "ex": "Nasdaq"
+  },
+  "VRT": {
+   "name": "Vertiv Holdings",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "GEV": {
+   "name": "GE Vernova",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Gas turbines and grid equipment; record backlog on data-centre demand",
+   "ex": "NYSE",
+   "recent": "2024"
+  },
+  "ETN": {
+   "name": "Eaton",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "PWR": {
+   "name": "Quanta Services",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Grid and data-centre build contractor",
+   "ex": "NYSE"
+  },
+  "BE": {
+   "name": "Bloom Energy",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "CEG": {
+   "name": "Constellation Energy",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Largest US nuclear fleet; closed Calpine deal Jan 2026; data-centre power deals",
+   "ex": "Nasdaq"
+  },
+  "VST": {
+   "name": "Vistra",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Independent power producer; AI load growth; high valuation",
+   "ex": "NYSE"
+  },
+  "TLN": {
+   "name": "Talen Energy",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Nuclear/gas producer; Amazon power deal expanded to 1,920 MW",
+   "ex": "Nasdaq"
+  },
+  "NVT": {
+   "name": "nVent Electric",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Electrical and liquid-cooling components for data centres",
+   "ex": "NYSE"
+  },
+  "NVTS": {
+   "name": "Navitas Semiconductor",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "GaN/SiC power chips for 800V AI data-centre racks; revenue still tiny",
+   "ex": "Nasdaq"
+  },
+  "PLPC": {
+   "name": "Preformed Line Products",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Grid hardware",
+   "ex": "Nasdaq"
+  },
+  "CCJ": {
+   "name": "Cameco",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Uranium/nuclear fuel supply",
+   "ex": "NYSE"
+  },
+  "OKLO": {
+   "name": "Oklo",
+   "cap": "Large",
+   "source": "idea",
+   "spec": true,
+   "note": "Next-gen nuclear, pre-revenue",
+   "ex": "NYSE"
+  },
+  "SMR": {
+   "name": "NuScale Power",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Only NRC-certified SMR design; licensing model",
+   "ex": "NYSE"
+  },
+  "LEU": {
+   "name": "Centrus Energy",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Only US-licensed HALEU producer; fuel for advanced reactors",
+   "ex": "NYSE"
+  },
+  "NNE": {
+   "name": "NANO Nuclear Energy",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Micro-reactor developer, pre-revenue",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "UEC": {
+   "name": "Uranium Energy",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "US in-situ uranium miner; the main US junior producing pounds",
+   "ex": "NYSE American"
+  },
+  "UUUU": {
+   "name": "Energy Fuels",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "US uranium, rare earths and vanadium producer",
+   "ex": "NYSE American"
+  },
+  "BWXT": {
+   "name": "BWX Technologies",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Nuclear components for the US Navy and commercial reactors",
+   "ex": "NYSE"
+  },
+  "EU": {
+   "name": "enCore Energy",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "US in-situ recovery uranium; South Texas production ramping",
+   "ex": "Nasdaq"
+  },
+  "URG": {
+   "name": "Ur-Energy",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "US uranium producer with long-term contracts; low share price",
+   "ex": "NYSE American"
+  },
+  "ASPI": {
+   "name": "ASP Isotopes",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Isotope enrichment (HALEU focus); high risk, high reward",
+   "ex": "Nasdaq"
+  },
+  "LTBR": {
+   "name": "Lightbridge",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Advanced nuclear fuel design",
+   "ex": "Nasdaq"
+  },
+  "MSFT": {
+   "name": "Microsoft",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "GOOG": {
+   "name": "Alphabet (Class C)",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AMZN": {
+   "name": "Amazon",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "META": {
+   "name": "Meta Platforms",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AAPL": {
+   "name": "Apple",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "PLTR": {
+   "name": "Palantir Technologies",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "SNOW": {
+   "name": "Snowflake",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "DDOG": {
+   "name": "Datadog",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Observability leader; usage-priced, one of the 2026 winners",
+   "ex": "Nasdaq"
+  },
+  "NOW": {
+   "name": "ServiceNow",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "APP": {
+   "name": "AppLovin",
+   "cap": "Large",
+   "source": "idea",
+   "note": "AI ad-tech platform with high margins",
+   "ex": "Nasdaq"
+  },
+  "MDB": {
+   "name": "MongoDB",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CRM": {
+   "name": "Salesforce",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "ADBE": {
+   "name": "Adobe",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "SHOP": {
+   "name": "Shopify",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "GTLB": {
+   "name": "GitLab",
+   "cap": "Mid",
+   "source": "holding",
+   "ex": "Nasdaq"
+  },
+  "DOCN": {
+   "name": "DigitalOcean",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Usage-priced developer cloud",
+   "ex": "NYSE"
+  },
+  "SOUN": {
+   "name": "SoundHound AI",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Voice AI; still unprofitable",
+   "ex": "Nasdaq"
+  },
+  "INOD": {
+   "name": "Innodata",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "AI training-data services",
+   "ex": "Nasdaq"
+  },
+  "IOT": {
+   "name": "Samsara",
+   "cap": "Large",
+   "source": "idea",
+   "note": "IoT plus AI for fleets and physical operations",
+   "ex": "NYSE"
+  },
+  "FSLY": {
+   "name": "Fastly",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Edge cloud and CDN",
+   "ex": "Nasdaq"
+  },
+  "BBAI": {
+   "name": "BigBear.ai",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Defence AI analytics",
+   "ex": "NYSE"
+  },
+  "PANW": {
+   "name": "Palo Alto Networks",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CRWD": {
+   "name": "CrowdStrike",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "FTNT": {
+   "name": "Fortinet",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Firewall/SASE leader",
+   "ex": "Nasdaq"
+  },
+  "NET": {
+   "name": "Cloudflare",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Edge network, security and AI-agent traffic",
+   "ex": "NYSE"
+  },
+  "ZS": {
+   "name": "Zscaler",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "OKTA": {
+   "name": "Okta",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Identity and access management leader",
+   "ex": "Nasdaq"
+  },
+  "CHKP": {
+   "name": "Check Point",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Established firewall vendor",
+   "ex": "Nasdaq"
+  },
+  "S": {
+   "name": "SentinelOne",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Endpoint/AI-SOC challenger; smaller and cheaper than CRWD",
+   "ex": "NYSE"
+  },
+  "RBRK": {
+   "name": "Rubrik",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Cyber-resilience and data security; IPO 2024",
+   "ex": "NYSE",
+   "recent": "2024"
+  },
+  "SAIL": {
+   "name": "SailPoint",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Identity governance; IPO Feb 2025",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "VRNS": {
+   "name": "Varonis",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Data security / DSPM; SaaS ARR growing much faster than revenue",
+   "ex": "Nasdaq"
+  },
+  "TENB": {
+   "name": "Tenable",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Exposure management and vulnerability scanning",
+   "ex": "Nasdaq"
+  },
+  "QLYS": {
+   "name": "Qualys",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Vulnerability management",
+   "ex": "Nasdaq"
+  },
+  "RPD": {
+   "name": "Rapid7",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Managed detection and vulnerability management",
+   "ex": "Nasdaq"
+  },
+  "AVPT": {
+   "name": "AvePoint",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Data security and governance; named by Jefferies",
+   "ex": "Nasdaq"
+  },
+  "VOO": {
+   "name": "Vanguard S&P 500 ETF",
+   "cap": "Large",
+   "source": "sheet",
+   "etf": true
+  },
+  "QQQ": {
+   "name": "Invesco QQQ Trust",
+   "cap": "Large",
+   "source": "sheet",
+   "etf": true
+  },
+  "SMH": {
+   "name": "VanEck Semiconductor ETF",
+   "cap": "Large",
+   "source": "idea",
+   "note": "One-ticket semiconductor theme exposure",
+   "etf": true
+  },
+  "IWM": {
+   "name": "iShares Russell 2000 ETF",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Broad US small-cap basket; context for the small-cap names below",
+   "etf": true
+  },
+  "SGOV": {
+   "name": "iShares 0-3 Month Treasury Bond ETF",
+   "cap": "Large",
+   "source": "sheet",
+   "etf": true
+  },
+  "BLV": {
+   "name": "Vanguard Long-Term Bond ETF",
+   "cap": "Large",
+   "source": "sheet",
+   "etf": true
+  },
+  "JPM": {
+   "name": "JPMorgan Chase",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "BAC": {
+   "name": "Bank of America",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "GS": {
+   "name": "Goldman Sachs",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "MS": {
+   "name": "Morgan Stanley",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "WFC": {
+   "name": "Wells Fargo",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "C": {
+   "name": "Citigroup",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Money-centre bank; restructuring story",
+   "ex": "NYSE"
+  },
+  "SCHW": {
+   "name": "Charles Schwab",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "IBKR": {
+   "name": "Interactive Brokers",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Fast-growing global broker; automation-led margins",
+   "ex": "Nasdaq"
+  },
+  "TBBK": {
+   "name": "The Bancorp",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Fintech-focused bank (white-label cards, BaaS); from my knowledge, check before relying",
+   "ex": "Nasdaq"
+  },
+  "CUBI": {
+   "name": "Customers Bancorp",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Digital-asset-friendly regional bank; from my knowledge, check before relying",
+   "ex": "NYSE"
+  },
+  "V": {
+   "name": "Visa",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "MA": {
+   "name": "Mastercard",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Visa peer",
+   "ex": "NYSE"
+  },
+  "AXP": {
+   "name": "American Express",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "COF": {
+   "name": "Capital One Financial",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "NU": {
+   "name": "Nu Holdings",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Largest LatAm digital bank; high growth",
+   "ex": "NYSE"
+  },
+  "SOFI": {
+   "name": "SoFi Technologies",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "PYPL": {
+   "name": "PayPal Holdings",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "AFRM": {
+   "name": "Affirm",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Buy-now-pay-later lender; sensitive to consumer credit",
+   "ex": "Nasdaq"
+  },
+  "TOST": {
+   "name": "Toast",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Restaurant software and payments",
+   "ex": "NYSE"
+  },
+  "RELY": {
+   "name": "Remitly",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Cross-border payments; profitable",
+   "ex": "Nasdaq"
+  },
+  "UPST": {
+   "name": "Upstart",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "AI-driven consumer lending marketplace",
+   "ex": "Nasdaq"
+  },
+  "SEZL": {
+   "name": "Sezzle",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "BNPL with fast growth; lending-led fintech",
+   "ex": "Nasdaq"
+  },
+  "DAVE": {
+   "name": "Dave",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Neobank for the underbanked; lending-led winner of 2025",
+   "ex": "Nasdaq"
+  },
+  "DLO": {
+   "name": "dLocal",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Emerging-market payment processor",
+   "ex": "Nasdaq"
+  },
+  "PAY": {
+   "name": "Paymentus",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Bill-payment platform",
+   "ex": "NYSE"
+  },
+  "MQ": {
+   "name": "Marqeta",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Card issuing platform; small cap",
+   "ex": "Nasdaq"
+  },
+  "FLYW": {
+   "name": "Flywire",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Complex B2B payments in education, healthcare and travel",
+   "ex": "Nasdaq"
+  },
+  "COIN": {
+   "name": "Coinbase Global",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "HOOD": {
+   "name": "Robinhood Markets",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CRCL": {
+   "name": "Circle Internet Group",
+   "cap": "Large",
+   "source": "idea",
+   "note": "USDC stablecoin issuer",
+   "ex": "NYSE",
+   "recent": "2025"
+  },
+  "GLXY": {
+   "name": "Galaxy Digital",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Crypto financial services plus AI data-centre hosting",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "FIGR": {
+   "name": "Figure Technology",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Blockchain lending and capital markets; recent IPO",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "MSTR": {
+   "name": "Strategy",
+   "cap": "Large",
+   "source": "idea",
+   "spec": true,
+   "note": "Leveraged bitcoin treasury; moves with BTC",
+   "ex": "Nasdaq"
+  },
+  "BLSH": {
+   "name": "Bullish",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Regulated crypto exchange; recent listing",
+   "ex": "NYSE",
+   "recent": "2025"
+  },
+  "ETOR": {
+   "name": "eToro",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Social investing platform; well below its IPO price",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "GEMI": {
+   "name": "Gemini Space Station",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Crypto exchange; recent listing",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "BTGO": {
+   "name": "BitGo",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Crypto custody; exchange not confirmed",
+   "ex": "NYSE",
+   "recent": "2026"
+  },
+  "BRK.B": {
+   "name": "Berkshire Hathaway (B)",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "PGR": {
+   "name": "Progressive",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "CB": {
+   "name": "Chubb",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Global property and casualty insurance leader",
+   "ex": "NYSE"
+  },
+  "KNSL": {
+   "name": "Kinsale Capital",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Excess and surplus lines specialist",
+   "ex": "NYSE"
+  },
+  "LMND": {
+   "name": "Lemonade",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "AI-driven insurer",
+   "ex": "NYSE"
+  },
+  "ROOT": {
+   "name": "Root",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Telematics auto insurance; expanding states",
+   "ex": "Nasdaq"
+  },
+  "HIPO": {
+   "name": "Hippo",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Property insurtech",
+   "ex": "NYSE"
+  },
+  "LLY": {
+   "name": "Eli Lilly",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "NVO": {
+   "name": "Novo Nordisk",
+   "cap": "Large",
+   "source": "idea",
+   "note": "GLP-1 co-leader; oral Wegovy launched",
+   "ex": "NYSE"
+  },
+  "UNH": {
+   "name": "UnitedHealth Group",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "HIMS": {
+   "name": "Hims & Hers Health",
+   "cap": "Mid",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "VKTX": {
+   "name": "Viking Therapeutics",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Clinical-stage obesity drugs",
+   "ex": "Nasdaq"
+  },
+  "GPCR": {
+   "name": "Structure Therapeutics",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Oral obesity candidate aleniglipron, positive ACCESS data",
+   "ex": "Nasdaq"
+  },
+  "KLRA": {
+   "name": "Kailera Therapeutics",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "GLP-1/GIP ribupatide; IPO in March 2026",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "MBX": {
+   "name": "MBX Biosciences",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Small-cap endocrine/obesity peptide biotech",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "ALT": {
+   "name": "Altimmune",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Pemvidutide for obesity and fatty liver",
+   "ex": "Nasdaq"
+  },
+  "BIOA": {
+   "name": "BioAge Labs",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Clinical-stage obesity candidate",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "SKYE": {
+   "name": "Skye Bioscience",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "CB1 obesity drug; financing risk",
+   "ex": "Nasdaq"
+  },
+  "COST": {
+   "name": "Costco Wholesale",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "WMT": {
+   "name": "Walmart",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "HD": {
+   "name": "Home Depot",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "TJX": {
+   "name": "TJX Companies",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Off-price retail leader",
+   "ex": "NYSE"
+  },
+  "NKE": {
+   "name": "Nike",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "SBUX": {
+   "name": "Starbucks",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "CELH": {
+   "name": "Celsius Holdings",
+   "cap": "Mid",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "ONON": {
+   "name": "On Holding",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Running footwear; fast growth",
+   "ex": "NYSE"
+  },
+  "CAVA": {
+   "name": "Cava Group",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Mediterranean fast-casual restaurant chain",
+   "ex": "NYSE"
+  },
+  "BROS": {
+   "name": "Dutch Bros",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Drive-thru coffee; 2,000+ shops targeted by 2029",
+   "ex": "NYSE"
+  },
+  "ELF": {
+   "name": "e.l.f. Beauty",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Value cosmetics brand",
+   "ex": "NYSE"
+  },
+  "ODD": {
+   "name": "Oddity Tech",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Online beauty brands (Il Makiage, SpoiledChild)",
+   "ex": "Nasdaq"
+  },
+  "NFLX": {
+   "name": "Netflix",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "SPOT": {
+   "name": "Spotify",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Audio streaming leader; pricing power",
+   "ex": "NYSE"
+  },
+  "DIS": {
+   "name": "Walt Disney",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "RDDT": {
+   "name": "Reddit",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "AI-data licensing plus ads",
+   "ex": "NYSE",
+   "recent": "2024"
+  },
+  "FUBO": {
+   "name": "fuboTV",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Live-TV streaming; combined with Hulu + Live TV in 2025",
+   "ex": "NYSE"
+  },
+  "AMCX": {
+   "name": "AMC Networks",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Value trap or cash-flow story; legacy cable networks",
+   "ex": "Nasdaq"
+  },
+  "CURI": {
+   "name": "CuriosityStream",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Micro-cap documentary streaming",
+   "ex": "Nasdaq"
+  },
+  "TSLA": {
+   "name": "Tesla",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "UBER": {
+   "name": "Uber Technologies",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "PONY": {
+   "name": "Pony AI",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Robotaxi; ranked third globally on commercialisation by Axios in June 2026",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "WRD": {
+   "name": "WeRide",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Robotaxi and robobus operator across 13 countries",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "MBLY": {
+   "name": "Mobileye",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Driver-assist leader; plans a US robotaxi service in 2027",
+   "ex": "Nasdaq"
+  },
+  "AUR": {
+   "name": "Aurora Innovation",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Driverless trucking",
+   "ex": "Nasdaq"
+  },
+  "SERV": {
+   "name": "Serve Robotics",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Sidewalk delivery robots",
+   "ex": "Nasdaq",
+   "recent": "2024"
+  },
+  "JOBY": {
+   "name": "Joby Aviation",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "EVTOL leader; Toyota-backed",
+   "ex": "NYSE"
+  },
+  "ACHR": {
+   "name": "Archer Aviation",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "EVTOL; completed stage 3 of FAA certification",
+   "ex": "NYSE"
+  },
+  "BETA": {
+   "name": "BETA Technologies",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "EVTOL/electric propulsion; IPO Nov 2025",
+   "ex": "NYSE",
+   "recent": "2025"
+  },
+  "EVEX": {
+   "name": "Eve Air Mobility",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Embraer-backed eVTOL",
+   "ex": "NYSE"
+  },
+  "EVTL": {
+   "name": "Vertical Aerospace",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "UK eVTOL developer",
+   "ex": "NYSE"
+  },
+  "QS": {
+   "name": "QuantumScape",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Solid-state battery, still pre-revenue",
+   "ex": "Nasdaq"
+  },
+  "SLDP": {
+   "name": "Solid Power",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Solid-state electrolyte supplier",
+   "ex": "Nasdaq"
+  },
+  "SES": {
+   "name": "SES AI",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Battery materials/AI discovery",
+   "ex": "NYSE"
+  },
+  "AEVA": {
+   "name": "Aeva Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Automotive lidar",
+   "ex": "Nasdaq"
+  },
+  "INVZ": {
+   "name": "Innoviz Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Lidar",
+   "ex": "Nasdaq"
+  },
+  "HSAI": {
+   "name": "Hesai Group",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Chinese lidar leader, now pitching robotics",
+   "ex": "Nasdaq"
+  },
+  "EH": {
+   "name": "EHang Holdings",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Chinese eVTOL air taxi",
+   "ex": "Nasdaq"
+  },
+  "ISRG": {
+   "name": "Intuitive Surgical",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Surgical robotics leader",
+   "ex": "Nasdaq"
+  },
+  "TER": {
+   "name": "Teradyne",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Test equipment plus collaborative robots; AI chip test demand",
+   "ex": "Nasdaq"
+  },
+  "ROK": {
+   "name": "Rockwell Automation",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Factory automation leader",
+   "ex": "NYSE"
+  },
+  "SYM": {
+   "name": "Symbotic",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Warehouse automation; large backlog",
+   "ex": "Nasdaq"
+  },
+  "OUST": {
+   "name": "Ouster",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Lidar and sensing for robots and vehicles",
+   "ex": "Nasdaq"
+  },
+  "RR": {
+   "name": "Richtech Robotics",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Service robots and the Dex humanoid",
+   "ex": "Nasdaq"
+  },
+  "VPG": {
+   "name": "Vishay Precision Group",
+   "cap": "Small",
+   "source": "idea",
+   "note": "Force sensors for humanoid robots",
+   "ex": "NYSE"
+  },
+  "KSCP": {
+   "name": "Knightscope",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Security robots",
+   "ex": "Nasdaq"
+  },
+  "GFAI": {
+   "name": "Guardforce AI",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Micro-cap robotics/security",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "FDX": {
+   "name": "FedEx",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "UPS": {
+   "name": "United Parcel Service",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "DAL": {
+   "name": "Delta Air Lines",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "UNP": {
+   "name": "Union Pacific",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Rail leader",
+   "ex": "NYSE"
+  },
+  "ODFL": {
+   "name": "Old Dominion Freight Line",
+   "cap": "Large",
+   "source": "idea",
+   "note": "High-quality less-than-truckload trucker",
+   "ex": "Nasdaq"
+  },
+  "SAIA": {
+   "name": "Saia",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "LTL trucker; share-gain story; from my knowledge",
+   "ex": "Nasdaq"
+  },
+  "XPO": {
+   "name": "XPO",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "LTL freight; from my knowledge",
+   "ex": "NYSE"
+  },
+  "ZIM": {
+   "name": "ZIM Integrated Shipping",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Container shipping; very cyclical, high yield",
+   "ex": "NYSE"
+  },
+  "ARCB": {
+   "name": "ArcBest",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "LTL and logistics",
+   "ex": "Nasdaq"
+  },
+  "HUBG": {
+   "name": "Hub Group",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Intermodal and logistics",
+   "ex": "Nasdaq"
+  },
+  "SBLK": {
+   "name": "Star Bulk Carriers",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Dry bulk shipping; cyclical",
+   "ex": "Nasdaq"
+  },
+  "FWRD": {
+   "name": "Forward Air",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Expedited freight; went through a strategic review",
+   "ex": "Nasdaq"
+  },
+  "SHIP": {
+   "name": "Seanergy Maritime",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Small dry bulk shipowner",
+   "ex": "Nasdaq"
+  },
+  "XOM": {
+   "name": "Exxon Mobil",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Sector leader",
+   "ex": "NYSE"
+  },
+  "CVX": {
+   "name": "Chevron",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "COP": {
+   "name": "ConocoPhillips",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Large independent producer",
+   "ex": "NYSE"
+  },
+  "LNG": {
+   "name": "Cheniere Energy",
+   "cap": "Large",
+   "source": "idea",
+   "note": "US LNG exporter; gas demand from the power build-out",
+   "ex": "NYSE"
+  },
+  "NEXT": {
+   "name": "NextDecade",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Rio Grande LNG; Trains 4 and 5 reached FID in 2025; 30 Mtpa under construction",
+   "ex": "Nasdaq"
+  },
+  "KGS": {
+   "name": "Kodiak Gas Services",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Gas compression; expanding into distributed power",
+   "ex": "NYSE"
+  },
+  "MTDR": {
+   "name": "Matador Resources",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Permian oil and gas producer",
+   "ex": "NYSE"
+  },
+  "CRGY": {
+   "name": "Crescent Energy",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Upstream oil and gas with midstream expansion",
+   "ex": "NYSE"
+  },
+  "TDW": {
+   "name": "Tidewater",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Offshore vessel operator",
+   "ex": "NYSE"
+  },
+  "TTI": {
+   "name": "TETRA Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Oilfield services and chemicals",
+   "ex": "NYSE"
+  },
+  "BABA": {
+   "name": "Alibaba Group",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "NYSE"
+  },
+  "PDD": {
+   "name": "PDD Holdings",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Temu/Pinduoduo; fastest grower among peers",
+   "ex": "Nasdaq"
+  },
+  "JD": {
+   "name": "JD.com",
+   "cap": "Large",
+   "source": "sheet",
+   "ex": "Nasdaq"
+  },
+  "BIDU": {
+   "name": "Baidu",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Search plus the Apollo Go robotaxi business",
+   "ex": "Nasdaq"
+  },
+  "KC": {
+   "name": "Kingsoft Cloud",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "China public and enterprise cloud / AI infrastructure",
+   "ex": "Nasdaq"
+  },
+  "VNET": {
+   "name": "VNET Group",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "China data-centre operator; AI-hosting angle",
+   "ex": "Nasdaq"
+  },
+  "API": {
+   "name": "Agora",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Real-time voice/video and conversational-AI infrastructure",
+   "ex": "Nasdaq"
+  },
+  "TUYA": {
+   "name": "Tuya",
+   "cap": "Small",
+   "source": "idea",
+   "note": "IoT cloud platform; small cap",
+   "ex": "NYSE"
+  },
+  "SPCX": {
+   "name": "Space Exploration Technologies Corp",
+   "cap": "Large",
+   "source": "idea",
+   "note": "SpaceX; listed on Nasdaq 12 Jun 2026; recent mega-IPO",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "RKLB": {
+   "name": "Rocket Lab",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Launch and space systems; Neutron rocket execution risk",
+   "ex": "Nasdaq"
+  },
+  "ASTS": {
+   "name": "AST SpaceMobile",
+   "cap": "Large",
+   "source": "idea",
+   "spec": true,
+   "note": "Satellite-to-phone broadband",
+   "ex": "Nasdaq"
+  },
+  "PL": {
+   "name": "Planet Labs",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Earth-observation satellites",
+   "ex": "NYSE"
+  },
+  "FLY": {
+   "name": "Firefly Aerospace",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Launch and lunar landers; 2025 IPO",
+   "ex": "Nasdaq",
+   "recent": "2025"
+  },
+  "LUNR": {
+   "name": "Intuitive Machines",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "NASA lunar contractor",
+   "ex": "Nasdaq"
+  },
+  "VOYG": {
+   "name": "Voyager Technologies",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Starlab commercial space station",
+   "ex": "NYSE",
+   "recent": "2025"
+  },
+  "RDW": {
+   "name": "Redwire",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Space infrastructure and in-orbit manufacturing",
+   "ex": "NYSE"
+  },
+  "LMT": {
+   "name": "Lockheed Martin",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Defence prime; missiles and space",
+   "ex": "NYSE"
+  },
+  "RTX": {
+   "name": "RTX",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Defence prime; engines and missiles",
+   "ex": "NYSE"
+  },
+  "KTOS": {
+   "name": "Kratos Defense",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Drones and hypersonics",
+   "ex": "Nasdaq"
+  },
+  "AVAV": {
+   "name": "AeroVironment",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Small drones and loitering munitions",
+   "ex": "Nasdaq"
+  },
+  "KRMN": {
+   "name": "Karman Holdings",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Propulsion and structures supplier for missiles and defence; 2025 IPO",
+   "ex": "NYSE",
+   "recent": "2025"
+  },
+  "SPIR": {
+   "name": "Spire Global",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Satellite data; European defence pivot",
+   "ex": "NYSE"
+  },
+  "BKSY": {
+   "name": "BlackSky",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "High-revisit imagery with defence backlog",
+   "ex": "NYSE"
+  },
+  "SATL": {
+   "name": "Satellogic",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Earth-observation satellites",
+   "ex": "Nasdaq"
+  },
+  "ONDS": {
+   "name": "Ondas Holdings",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Drones and defence networks",
+   "ex": "Nasdaq"
+  },
+  "SIDU": {
+   "name": "Sidus Space",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "LizzieSat smallsats; financially fragile",
+   "ex": "Nasdaq"
+  },
+  "MNTS": {
+   "name": "Momentus",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Orbital transfer; viability questions",
+   "ex": "Nasdaq"
+  },
+  "YSS": {
+   "name": "York Space Systems",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Smallsat maker; listed in 2026; exchange not confirmed",
+   "ex": "NYSE",
+   "recent": "2026"
+  },
+  "IONQ": {
+   "name": "IonQ",
+   "cap": "Large",
+   "source": "idea",
+   "spec": true,
+   "note": "Trapped-ion leader by revenue",
+   "ex": "NYSE"
+  },
+  "QNT": {
+   "name": "Quantinuum",
+   "cap": "Large",
+   "source": "idea",
+   "spec": true,
+   "note": "Honeywell spin-off; headline quantum IPO of June 2026",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "IBM": {
+   "name": "IBM",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Quantum roadmap inside a large, profitable business",
+   "ex": "NYSE"
+  },
+  "RGTI": {
+   "name": "Rigetti Computing",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Superconducting qubits",
+   "ex": "Nasdaq"
+  },
+  "QBTS": {
+   "name": "D-Wave Quantum",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Annealing plus gate-model; lumpy revenue",
+   "ex": "NYSE"
+  },
+  "INFQ": {
+   "name": "Infleqtion",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Listed via SPAC in Feb 2026",
+   "ex": "NYSE",
+   "recent": "2026"
+  },
+  "XNDU": {
+   "name": "Xanadu Quantum Technologies",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Photonic; SPAC listing in 2026",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "QUBT": {
+   "name": "Quantum Computing Inc",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Very small photonic quantum",
+   "ex": "Nasdaq"
+  },
+  "HQ": {
+   "name": "Horizon Quantum",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "SPAC listing in 2026; exchange not confirmed",
+   "ex": "Nasdaq",
+   "recent": "2026"
+  },
+  "ARQQ": {
+   "name": "Arqit Quantum",
+   "cap": "Micro",
+   "source": "idea",
+   "spec": true,
+   "note": "Quantum-safe encryption; micro cap",
+   "ex": "Nasdaq"
+  },
+  "NEM": {
+   "name": "Newmont",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Largest gold miner; portfolio diversifier",
+   "ex": "NYSE"
+  },
+  "AEM": {
+   "name": "Agnico Eagle Mines",
+   "cap": "Large",
+   "source": "idea",
+   "note": "High-quality, lower-risk gold producer",
+   "ex": "NYSE"
+  },
+  "WPM": {
+   "name": "Wheaton Precious Metals",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Streaming model; less exposed to mining cost inflation",
+   "ex": "NYSE"
+  },
+  "PAAS": {
+   "name": "Pan American Silver",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Largest listed primary silver producer",
+   "ex": "NYSE"
+  },
+  "CDE": {
+   "name": "Coeur Mining",
+   "cap": "Large",
+   "source": "idea",
+   "note": "Gold and silver; New Gold deal adds North American mines",
+   "ex": "NYSE"
+  },
+  "HL": {
+   "name": "Hecla Mining",
+   "cap": "Large",
+   "source": "idea",
+   "note": "US silver producer",
+   "ex": "NYSE"
+  },
+  "EXK": {
+   "name": "Endeavour Silver",
+   "cap": "Mid",
+   "source": "idea",
+   "spec": true,
+   "note": "Mid-tier silver producer",
+   "ex": "NYSE"
+  },
+  "FSM": {
+   "name": "Fortuna Mining",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Mid-tier gold and silver producer",
+   "ex": "NYSE"
+  },
+  "AG": {
+   "name": "First Majestic Silver",
+   "cap": "Mid",
+   "source": "idea",
+   "note": "Mid-tier silver producer",
+   "ex": "NYSE"
+  },
+  "ASM": {
+   "name": "Avino Silver & Gold",
+   "cap": "Small",
+   "source": "idea",
+   "spec": true,
+   "note": "Junior silver and gold producer",
+   "ex": "NYSE American"
+  }
+ },
+ "etfs": {
+  "ETF": {
+   "name": "Name",
+   "what": "What it tracks"
+  },
+  "SMH": {
+   "name": "VanEck Semiconductor ETF",
+   "what": "Large semiconductor basket (NVDA, TSM, AVGO heavy)"
+  },
+  "SOXX": {
+   "name": "iShares Semiconductor ETF",
+   "what": "US-listed semiconductor index, broader than SMH"
+  },
+  "AIQ": {
+   "name": "Global X Artificial Intelligence & Technology ETF",
+   "what": "Companies enabling or using AI"
+  },
+  "DTCR": {
+   "name": "Global X Data Center & Digital Infrastructure ETF",
+   "what": "Data-centre operators, REITs and equipment"
+  },
+  "GRID": {
+   "name": "First Trust NASDAQ Clean Edge Smart Grid Infrastructure",
+   "what": "Grid, electrification and power equipment"
+  },
+  "URA": {
+   "name": "Global X Uranium ETF",
+   "what": "Uranium miners and nuclear fuel names"
+  },
+  "NLR": {
+   "name": "VanEck Uranium and Nuclear ETF",
+   "what": "Uranium plus nuclear power utilities and builders"
+  },
+  "MAGS": {
+   "name": "Roundhill Magnificent Seven ETF",
+   "what": "Equal-weight mega-cap platforms"
+  },
+  "IGV": {
+   "name": "iShares Expanded Tech-Software Sector ETF",
+   "what": "US software basket"
+  },
+  "CIBR": {
+   "name": "First Trust NASDAQ Cybersecurity ETF",
+   "what": "Cybersecurity vendors"
+  },
+  "HACK": {
+   "name": "Amplify Cybersecurity ETF",
+   "what": "Cybersecurity vendors, different weighting to CIBR"
+  },
+  "XLF": {
+   "name": "Financial Select Sector SPDR Fund",
+   "what": "Large-cap US financials"
+  },
+  "KBE": {
+   "name": "SPDR S&P Bank ETF",
+   "what": "Equal-weight US banks"
+  },
+  "FINX": {
+   "name": "Global X FinTech ETF",
+   "what": "Payments and fintech platforms"
+  },
+  "IBIT": {
+   "name": "iShares Bitcoin Trust ETF",
+   "what": "Spot bitcoin exposure"
+  },
+  "KIE": {
+   "name": "SPDR S&P Insurance ETF",
+   "what": "Equal-weight US insurers"
+  },
+  "XLV": {
+   "name": "Health Care Select Sector SPDR Fund",
+   "what": "Large-cap US healthcare"
+  },
+  "IBB": {
+   "name": "iShares Biotechnology ETF",
+   "what": "Biotech basket"
+  },
+  "XLP": {
+   "name": "Consumer Staples Select Sector SPDR Fund",
+   "what": "Large-cap US staples"
+  },
+  "XRT": {
+   "name": "SPDR S&P Retail ETF",
+   "what": "Equal-weight US retailers"
+  },
+  "XLC": {
+   "name": "Communication Services Select Sector SPDR Fund",
+   "what": "Media, streaming and platform names"
+  },
+  "DRIV": {
+   "name": "Global X Autonomous & Electric Vehicles ETF",
+   "what": "EV, autonomy and related suppliers"
+  },
+  "BOTZ": {
+   "name": "Global X Robotics & Artificial Intelligence ETF",
+   "what": "Robotics and AI automation"
+  },
+  "ROBO": {
+   "name": "ROBO Global Robotics and Automation Index ETF",
+   "what": "Global robotics and automation basket"
+  },
+  "IYT": {
+   "name": "iShares Transportation Average ETF",
+   "what": "Airlines, rail, trucking and logistics"
+  },
+  "JETS": {
+   "name": "U.S. Global Jets ETF",
+   "what": "Airlines and airline suppliers"
+  },
+  "XLE": {
+   "name": "Energy Select Sector SPDR Fund",
+   "what": "Large-cap US oil and gas"
+  },
+  "KWEB": {
+   "name": "KraneShares CSI China Internet ETF",
+   "what": "China internet leaders (BABA, JD, PDD and others)"
+  },
+  "UFO": {
+   "name": "Procure Space ETF",
+   "what": "Pure-play space companies"
+  },
+  "ARKX": {
+   "name": "ARK Space & Defense Innovation ETF",
+   "what": "Active space and defence tech"
+  },
+  "ITA": {
+   "name": "iShares U.S. Aerospace & Defense ETF",
+   "what": "US aerospace and defence primes"
+  },
+  "WARP": {
+   "name": "VanEck Space ETF",
+   "what": "Space-economy basket (RKLB, PL, FLY, LUNR and others); named in CNBC coverage"
+  },
+  "QTUM": {
+   "name": "Defiance Quantum ETF",
+   "what": "Quantum computing and machine-learning names"
+  },
+  "GLD": {
+   "name": "SPDR Gold Shares",
+   "what": "Physical gold"
+  },
+  "SLV": {
+   "name": "iShares Silver Trust",
+   "what": "Physical silver"
+  },
+  "GDX": {
+   "name": "VanEck Gold Miners ETF",
+   "what": "Large gold mining equities"
+  }
+ },
+ "notes": "Cap tier, leadership order and notes are editorial estimates, not live data. Not investment advice."
 }
