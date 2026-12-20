@@ -31,6 +31,10 @@ Pushes to `main` run `.github/workflows/deploy.yml` (test, build, publish to Git
 
 `.github/workflows/update-prices.yml` runs on weekdays at 22:15 UTC, commits new closes and triggers a deploy. It can also be run by hand from the Actions tab.
 
+## Keeping the calendar current
+
+Macro dates come from the BLS (bls.gov/schedule), BEA (bea.gov/news/schedule) and Federal Reserve (federalreserve.gov/monetarypolicy/fomccalendars.htm) calendars. Company dates should come from the company's own announcement; mark a date `upcoming` until it is confirmed there. After an event happens, change its `status` and edit the `detail` to past tense. Reactions fill in by themselves once `prices.json` covers the date, and a ticker used in an event is added to the daily price update automatically.
+
 ## Adding an event
 
 Add an object to `events.json`:
