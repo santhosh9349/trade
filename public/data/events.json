@@ -120,6 +120,18 @@
     "url": "https://www.bls.gov/cpi/"
   },
   {
+    "id": "2026-11-17-nvda-earnings",
+    "date": "2026-11-17",
+    "type": "earnings",
+    "title": "Nvidia Q3 FY27 results",
+    "detail": "Revenue $115.8B (up 103% from a year ago), Data Center $107.6B. Q4 guide $130B, plus or minus 3%, with no China Data Center compute assumed. Reported after the close (about 21:20 UK).",
+    "tickers": ["NVDA"],
+    "timing": "post",
+    "status": "confirmed",
+    "source": "Nvidia release",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
     "id": "2026-11-20-selloff",
     "date": "2026-11-20",
     "type": "unexplained",
@@ -156,6 +168,18 @@
     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
   },
   {
+    "id": "2026-12-09-avgo-earnings",
+    "date": "2026-12-09",
+    "type": "earnings",
+    "title": "Broadcom Q4 FY26 results",
+    "detail": "Revenue $35.4B (up 97%), AI semiconductor revenue $22.3B (up 245%). Q1 guide about $38.7B with AI chips $26.0B. FY27 AI revenue outlook raised to $125B from $115B. Reported after the close, the same day as the Fed decision.",
+    "tickers": ["AVGO"],
+    "timing": "post",
+    "status": "confirmed",
+    "source": "Broadcom 8-K via SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
+  },
+  {
     "id": "2026-12-09-fed-hike",
     "date": "2026-12-09",
     "type": "fed",
@@ -180,6 +204,18 @@
     "url": "https://www.bls.gov/cpi/"
   },
   {
+    "id": "2026-12-14-orcl-earnings",
+    "date": "2026-12-14",
+    "type": "earnings",
+    "title": "Oracle Q2 FY27 results",
+    "detail": "Revenue $22.1B (up 38%), cloud infrastructure $10.0B (up 146%). Backlog (RPO) $638B. Capex $31B and free cash flow negative $24.4B. $42B of new cloud contracts signed. Reported after the close.",
+    "tickers": ["ORCL"],
+    "timing": "post",
+    "status": "confirmed",
+    "source": "Oracle release",
+    "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"
+  },
+  {
     "id": "2026-12-15-ppi-nov",
     "date": "2026-12-15",
     "type": "macro",
@@ -192,16 +228,40 @@
     "url": "https://www.bls.gov/ppi/"
   },
   {
+    "id": "2026-12-17-mu-earnings",
+    "date": "2026-12-17",
+    "type": "earnings",
+    "title": "Micron FQ1 FY27 results",
+    "detail": "Revenue $63.61B and non-GAAP EPS $39.93, both above consensus. FQ2 guide $68.0B, plus or minus $1.5B. Share buyback authorisation raised by $36B. Reported after the close.",
+    "tickers": ["MU"],
+    "timing": "post",
+    "status": "confirmed",
+    "source": "Micron release",
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
+  },
+  {
     "id": "2026-12-18-triple-witching",
     "date": "2026-12-18",
     "type": "options",
     "title": "Triple witching",
-    "detail": "About $7.6T of options expire, reported as the largest ever. S&P index rebalance takes effect before Monday. Expect heavy volume near the close.",
+    "detail": "About $7.6T of options were set to expire, which Bloomberg Law reported as the largest ever. The S&P index rebalance took effect before Monday's open.",
     "tickers": [],
     "timing": "during",
-    "status": "upcoming",
+    "status": "confirmed",
     "source": "Bloomberg Law",
     "url": "https://news.bloomberglaw.com/capital-markets/looming-7-6-trillion-options-witching-is-largest-in-history"
+  },
+  {
+    "id": "2026-12-23-gdp-q3-third",
+    "date": "2026-12-23",
+    "type": "macro",
+    "title": "Q3 GDP (third estimate)",
+    "detail": "Final look at third-quarter growth. The second estimate on 25 Nov showed real GDP up 4.3% annualised. Released 13:30 UK, together with November PCE.",
+    "tickers": [],
+    "timing": "pre",
+    "status": "upcoming",
+    "source": "BEA",
+    "url": "https://www.bea.gov/news/schedule"
   },
   {
     "id": "2026-12-23-pce-nov",
@@ -216,6 +276,30 @@
     "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
   },
   {
+    "id": "2026-12-30-fomc-minutes",
+    "date": "2026-12-30",
+    "type": "fed",
+    "title": "Fed minutes of the December meeting",
+    "detail": "Minutes of the 8-9 December meeting, released three weeks after the decision. Watch for how the committee discussed further hikes. Usually 19:00 UK.",
+    "tickers": [],
+    "timing": "during",
+    "status": "upcoming",
+    "source": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+    "id": "2027-01-08-jobs-dec",
+    "date": "2027-01-08",
+    "type": "macro",
+    "title": "December jobs report",
+    "detail": "The last jobs report before the January Fed decision. It also carries the annual benchmark revisions to payrolls. Released 13:30 UK.",
+    "tickers": [],
+    "timing": "pre",
+    "status": "upcoming",
+    "source": "BLS",
+    "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+  },
+  {
     "id": "2027-01-13-cpi-dec",
     "date": "2027-01-13",
     "type": "macro",
@@ -226,5 +310,65 @@
     "status": "upcoming",
     "source": "BLS",
     "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+    "id": "2027-01-14-jpm-earnings",
+    "date": "2027-01-14",
+    "type": "earnings",
+    "title": "JPMorgan Q4 results",
+    "detail": "Kicks off bank earnings season. Date taken from an earnings calendar, so confirm it on the company site. Reported before the open.",
+    "tickers": ["JPM"],
+    "timing": "pre",
+    "status": "upcoming",
+    "source": "Earnings Whispers calendar",
+    "url": "https://www.earningswhispers.com/calendar/20270114/1"
+  },
+  {
+    "id": "2027-01-14-ppi-dec",
+    "date": "2027-01-14",
+    "type": "macro",
+    "title": "December PPI",
+    "detail": "Producer prices for December, one day after CPI. Released 13:30 UK.",
+    "tickers": [],
+    "timing": "pre",
+    "status": "upcoming",
+    "source": "BLS",
+    "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+  },
+  {
+    "id": "2027-01-21-nflx-earnings",
+    "date": "2027-01-21",
+    "type": "earnings",
+    "title": "Netflix Q4 results",
+    "detail": "Posted to Netflix investor relations at about 1:01pm Pacific (21:01 UK), followed by a live interview with management.",
+    "tickers": ["NFLX"],
+    "timing": "post",
+    "status": "upcoming",
+    "source": "Netflix release",
+    "url": "https://www.morningstar.com/news/pr-newswire/20261214sf16412/netflix-to-announce-fourth-quarter-2026-financial-results"
+  },
+  {
+    "id": "2027-01-27-fomc",
+    "date": "2027-01-27",
+    "type": "fed",
+    "title": "Fed decision (January meeting)",
+    "detail": "Two-day meeting on 26-27 January. Statement at 2pm ET (19:00 UK), press conference after. No new projections at this meeting.",
+    "tickers": [],
+    "timing": "during",
+    "status": "upcoming",
+    "source": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+  },
+  {
+    "id": "2027-01-29-eci-q4",
+    "date": "2027-01-29",
+    "type": "macro",
+    "title": "Employment Cost Index, Q4",
+    "detail": "Wage-cost gauge the Fed watches for inflation pressure. Released 13:30 UK.",
+    "tickers": [],
+    "timing": "pre",
+    "status": "upcoming",
+    "source": "BLS",
+    "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
   }
 ]

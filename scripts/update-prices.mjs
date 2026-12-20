@@ -1,21 +1,19 @@
 // Fetches daily closes and merges them into public/data/prices.json.
-// Symbols = market indices below + theme tickers + the scored stock list.
+// Symbols = market indices below + tickers named in events.json (needed for event reactions).
+// Theme watchlists and the scored stock list show no prices, so they are not fetched.
 // Source: Yahoo Finance's unofficial chart endpoint (no key needed, no guarantees; see README).
 import fs from "node:fs";
 
 const PRICES = new URL("../public/data/prices.json", import.meta.url);
-const THEMES = new URL("../public/data/themes.json", import.meta.url);
-const STOCKS = new URL("../public/data/stocks.json", import.meta.url);
+const EVENTS = new URL("../public/data/events.json", import.meta.url);
 
 // key used in prices.json -> Yahoo symbol
 const INDICES = { SPX: "^GSPC", IXIC: "^IXIC", NDX: "^NDX", VIX: "^VIX" };
 
-const themes = JSON.parse(fs.readFileSync(THEMES, "utf8"));
-const stocks = JSON.parse(fs.readFileSync(STOCKS, "utf8"));
+const events = JSON.parse(fs.readFileSync(EVENTS, "utf8"));
 const symbols = { ...INDICES };
-for (const t of Object.keys(themes.tickers)) symbols[t] = t;
-for (const stock of stocks.stocks) {
-  symbols[stock.ticker] = stock.ticker === "BRK.B" ? "BRK-B" : stock.ticker;
+for (const ev of events) {
+  for (const t of ev.tickers || []) symbols[t] = t === "BRK.B" ? "BRK-B" : t;
 }
 
 const store = JSON.parse(fs.readFileSync(PRICES, "utf8"));
@@ -79,6 +77,9 @@ if (!ok) {
   console.error("No symbol could be fetched. Leaving prices.json unchanged.");
   process.exit(1);
 }
+
+// Drop series that nothing uses any more (keeps prices.json small).
+for (const k of Object.keys(store.series)) if (!(k in symbols)) delete store.series[k];
 
 const lastDay = Object.keys(store.series.SPX || {}).sort().pop();
 store.updated = `${lastDay} close (Yahoo Finance, fetched ${new Date().toISOString().slice(0, 16)}Z)`;

@@ -100,7 +100,6 @@ pre { background: var(--panel2); padding: 10px; border-radius: 8px; overflow-x: 
 .react td[colspan] { text-align: left; }
 
 /* stocks */
-.theme { margin-bottom: 18px; }
 .tickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .tk { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--text); text-decoration: none; min-height: 44px; }
 .tk .top { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
@@ -117,12 +116,52 @@ pre { background: var(--panel2); padding: 10px; border-radius: 8px; overflow-x: 
 .rating .stock-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .rating p { margin: 6px 0; }
 .rating .sub { line-height: 1.6; }
-.px { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-.spark { width: 100%; height: 34px; display: block; margin-top: 4px; }
-.big { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
-.big .px { font-size: 22px; }
-.big .spark { height: 70px; }
+
+/* theme watchlists (no price data) */
+details.theme { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; padding: 0 12px; }
+details.theme[open] { padding-bottom: 12px; }
+details.theme > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; }
+details.theme > summary::-webkit-details-marker { display: none; }
+details.theme > summary::before { content: "▸"; color: var(--muted); transition: transform 0.1s; }
+details.theme[open] > summary::before { transform: rotate(90deg); }
+.th-name { flex: 1; }
+.th-count { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.etfs { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+.etf { display: inline-block; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; font-size: 12px; font-weight: 600; color: var(--text); }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 3px; }
+.badges:empty { display: none; }
+.b { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.b-large { color: #7dd3fc; border-color: #1e4b66; }
+.b-mid { color: #86efac; border-color: #1f5a37; }
+.b-small { color: #fcd34d; border-color: #6b5316; }
+.b-micro { color: #fda4af; border-color: #6e2a35; }
+.b-spec { color: #fdba74; border-color: #7a4415; }
+.b-new { color: #c4b5fd; border-color: #4a3b80; }
+.b-etf { color: var(--text); }
+.b-mat { font-weight: 500; }
+.rank { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.desc { font-size: 12.5px; line-height: 1.35; margin: 4px 0; color: var(--text); }
+.theme-card .nm { white-space: normal; }
+.theme-card[hidden], details.theme[hidden] { display: none; }
+.tickers:has(.theme-card) { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.linkbtn { background: none; border: 0; padding: 4px 2px; color: var(--accent); font: inherit; cursor: pointer; min-height: 32px; }
+.about .badges { margin-top: 0; }
+
+/* usability additions */
+.up .rel, h2 .rel { float: right; color: var(--muted); font-size: 12px; font-weight: 400; }
+.up .d { display: inline-block; min-width: 74px; }
+.filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.fchip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.fchip.on { color: var(--text); border-color: var(--c, var(--accent)); background: var(--panel2); }
+.todaybtn { margin-left: 8px; vertical-align: middle; min-height: 30px; padding: 2px 10px; background: var(--panel2); color: var(--accent); border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin: 0 0 10px; }
+.seg button { min-height: 42px; background: none; border: 0; border-radius: 9px; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.seg button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+.seg small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+[hidden] { display: none !important; }
 
 @media (min-width: 700px) {
   .cell { min-height: 64px; }

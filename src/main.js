@@ -118,9 +118,26 @@ function eventCard(ev) {
 }
 
 // ---------- calendar ----------
+const visibleEvents = () => (state.typeFilter ? state.events.filter((e) => e.type === state.typeFilter) : state.events);
 function eventsOn(date) {
-  return state.events.filter((e) => e.date === date);
+  return visibleEvents().filter((e) => e.date === date);
 }
+const daysFromToday = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  const [ty, tm, td] = todayStr().split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 864e5);
+};
+const relLabel = (iso) => {
+  const n = daysFromToday(iso);
+  if (n === 0) return "today";
+  if (n === 1) return "tomorrow";
+  if (n === -1) return "yesterday";
+  return n > 0 ? `in ${n} days` : `${-n} days ago`;
+};
+const dayLabel = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+};
 
 function renderCalendar(selected) {
   const today = todayStr();
@@ -146,33 +163,43 @@ function renderCalendar(selected) {
   const spx = dayChange("SPX", selected);
   const ixic = dayChange("IXIC", selected);
   const market = spx != null || ixic != null ? `<p class="market">That day: S&amp;P ${pctText(spx)} &nbsp; Nasdaq ${pctText(ixic)}</p>` : "";
-  const upcoming = state.events
+  const upcoming = visibleEvents()
     .filter((e) => e.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, 4);
+    .slice(0, 5);
   const upHtml = upcoming.length
     ? `<section class="upnext"><h2>Coming up</h2>${upcoming
-        .map((e) => `<button class="up" data-date="${e.date}" style="--c:${(TYPES[e.type] || {}).color || "#9aa4b2"}"><span class="d">${esc(e.date.slice(5))}</span> ${esc(e.title)}</button>`)
+        .map((e) => `<button class="up" data-date="${e.date}" style="--c:${(TYPES[e.type] || {}).color || "#9aa4b2"}"><span class="d">${esc(dayLabel(e.date))}</span> ${esc(e.title)}<span class="rel">${esc(relLabel(e.date))}</span></button>`)
         .join("")}</section>`
     : "";
+  const presentTypes = Object.keys(TYPES).filter((k) => state.events.some((e) => e.type === k));
+  const filterHtml = `<div class="filters" role="group" aria-label="Filter events by type">
+      <button class="fchip${state.typeFilter ? "" : " on"}" data-type="">All</button>
+      ${presentTypes.map((k) => `<button class="fchip${state.typeFilter === k ? " on" : ""}" data-type="${k}" style="--c:${TYPES[k].color}"><i></i>${esc(TYPES[k].label)}</button>`).join("")}
+    </div>`;
+  const nextAfter = visibleEvents().filter((e) => e.date > selected).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const emptyDay = `<p class="empty">No ${state.typeFilter ? "matching " : ""}events on this day.</p>
+      ${nextAfter ? `<button class="up" data-date="${nextAfter.date}" style="--c:${(TYPES[nextAfter.type] || {}).color || "#9aa4b2"}"><span class="d">Next: ${esc(dayLabel(nextAfter.date))}</span> ${esc(nextAfter.title)}</button>` : ""}
+      <p class="note">Missing something? <a href="#about">Add an event</a>.</p>`;
 
   app.innerHTML = `
     <h1>Market events</h1>
     ${upHtml}
+    ${filterHtml}
     <section class="cal">
       <div class="calhead">
         <button class="nav" data-step="-1" aria-label="Previous month">‹</button>
-        <h2>${MONTHS[m - 1]} ${y}</h2>
+        <h2>${MONTHS[m - 1]} ${y} <button class="todaybtn" data-today type="button">Today</button></h2>
         <button class="nav" data-step="1" aria-label="Next month">›</button>
       </div>
       <div class="dow">${DOW.map((d) => `<span>${d}</span>`).join("")}</div>
       <div class="grid">${cells}</div>
-      <p class="legend">Cell colour = Nasdaq move that day. Dots = events.</p>
+      <p class="legend">Cell colour = Nasdaq move that day (green up, red down). Dots = events, coloured by type. Tap a day to read it.</p>
     </section>
     <section class="day">
-      <h2>${esc(longDate(selected))}</h2>
+      <h2>${esc(longDate(selected))} <span class="rel">${esc(relLabel(selected))}</span></h2>
       ${market}
-      ${dayEvents.length ? dayEvents.map(eventCard).join("") : `<p class="empty">No events recorded for this day. Add one on the <a href="#about">Add data</a> page.</p>`}
+      ${dayEvents.length ? dayEvents.map(eventCard).join("") : emptyDay}
     </section>`;
 
   app.querySelectorAll("[data-date]").forEach((b) =>
@@ -182,6 +209,18 @@ function renderCalendar(selected) {
       location.hash = `calendar/${date}`;
     })
   );
+  app.querySelectorAll("[data-type]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.typeFilter = b.dataset.type || "";
+      renderCalendar(state.selected);
+    })
+  );
+  const todayBtn = app.querySelector("[data-today]");
+  if (todayBtn)
+    todayBtn.addEventListener("click", () => {
+      state.month = today.slice(0, 7);
+      location.hash = `calendar/${today}`;
+    });
   app.querySelectorAll("[data-step]").forEach((b) =>
     b.addEventListener("click", () => {
       const [yy, mm] = state.month.split("-").map(Number);
@@ -193,30 +232,59 @@ function renderCalendar(selected) {
 }
 
 // ---------- stocks ----------
-function sparkline(s, n = 60) {
-  const c = s.closes.slice(-n);
-  if (c.length < 2) return "";
-  const min = Math.min(...c);
-  const max = Math.max(...c);
-  const w = 120;
-  const h = 34;
-  const pts = c.map((v, i) => `${((i / (c.length - 1)) * w).toFixed(1)},${(h - 2 - ((v - min) / (max - min || 1)) * (h - 4)).toFixed(1)}`).join(" ");
-  const up = c[c.length - 1] >= c[0];
-  return `<svg viewBox="0 0 ${w} ${h}" class="spark ${up ? "pos" : "neg"}" role="img" aria-label="Last ${c.length} sessions, ${up ? "up" : "down"}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const CAP_LABEL = { Large: "Large cap", Mid: "Mid cap", Small: "Small cap", Micro: "Micro cap" };
+const SOURCE_LABEL = { sheet: "Scored", holding: "Holding", idea: "Idea" };
+const SOURCE_HELP = { sheet: "One of the 75 scored stocks", holding: "In your TradingView holdings, not in the scored sheet", idea: "Added to fill a gap or an emerging area" };
+
+const shortDate = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+};
+const nextEvent = (sym) =>
+  state.events
+    .filter((e) => (e.tickers || []).includes(sym) && e.date >= todayStr())
+    .sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+const eventCount = (sym) => state.events.filter((e) => (e.tickers || []).includes(sym)).length;
+
+function badges(info, { source = true } = {}) {
+  if (!info) return "";
+  const out = [];
+  if (info.etf) out.push(`<span class="b b-etf">ETF</span>`);
+  else if (info.cap) out.push(`<span class="b b-cap b-${esc(String(info.cap).toLowerCase())}" title="Estimated market-cap tier">${esc(CAP_LABEL[info.cap] || info.cap)}</span>`);
+  if (info.spec) out.push(`<span class="b b-spec" title="Pre-profit, tiny, or high-risk business">Speculative</span>`);
+  if (info.recent) out.push(`<span class="b b-new" title="Listed on an exchange since 2024">Listed ${esc(info.recent)}</span>`);
+  if (source && SOURCE_LABEL[info.source]) out.push(`<span class="b b-src" title="${esc(SOURCE_HELP[info.source])}">${esc(SOURCE_LABEL[info.source])}</span>`);
+  return out.join("");
 }
 
-function tickerStats(sym) {
-  const s = seriesFor(sym);
-  if (!s || s.closes.length < 2) return null;
-  const c = s.closes;
-  const n = c.length;
-  const chg = (k) => (n > k ? Math.round((c[n - 1] / c[n - 1 - k] - 1) * 10000) / 100 : null);
-  return { s, last: c[n - 1], d1: chg(1), d5: chg(5), d21: chg(21), asof: s.dates[n - 1] };
+function themeCard(sym, rank) {
+  const info = state.themes.tickers[sym] || {};
+  const n = eventCount(sym);
+  const nx = nextEvent(sym);
+  return `<a class="tk theme-card" href="#stocks/${esc(sym)}" data-t="${esc(sym)}" data-search="${esc(`${sym} ${info.name || ""}`.toLowerCase())}" data-cap="${esc(info.cap || "")}" data-src="${esc(info.source || "")}">
+    <div class="top"><strong>${esc(sym)}</strong>${info.etf ? "" : `<span class="rank" title="Estimated leadership order inside this theme">#${rank}</span>`}</div>
+    <div class="nm">${esc(info.name || "")}</div>
+    <div class="badges">${badges(info)}</div>
+    ${info.note ? `<div class="desc">${esc(info.note)}</div>` : ""}
+    ${n ? `<div class="sub">${n} event${n === 1 ? "" : "s"}${nx ? ` · next ${esc(shortDate(nx.date))}: ${esc(nx.title)}` : ""}</div>` : ""}
+  </a>`;
+}
+
+function themeSection(th) {
+  const { etfs = {} } = state.themes;
+  const etfLine = th.etfs?.length
+    ? `<p class="etfs">Related ETFs: ${th.etfs.map((e) => `<span class="etf" title="${esc(`${etfs[e]?.name || e}${etfs[e]?.what ? ` - ${etfs[e].what}` : ""}`)}">${esc(e)}</span>`).join(" ")}</p>`
+    : "";
+  return `<details class="theme" data-id="${esc(th.id)}">
+    <summary><span class="th-name">${esc(th.name)}</span><span class="b b-mat">${esc(th.maturity)}</span><span class="th-count" data-total="${th.tickers.length}">${th.tickers.length}</span></summary>
+    ${etfLine}
+    <div class="tickers">${th.tickers.map((t, i) => themeCard(t, i + 1)).join("")}</div>
+  </details>`;
 }
 
 function renderStocks(sym) {
   if (sym) return renderTicker(sym);
-  const { themes, tickers } = state.themes;
+  const { themes } = state.themes;
   const stocks = state.stocks.stocks;
   const sectors = [...new Set(stocks.map((stock) => stock.sector).filter(Boolean))].sort();
   const matches = (stock) => {
@@ -227,7 +295,6 @@ function renderStocks(sym) {
   };
   const stockCards = stocks
     .map((stock) => {
-      const st = tickerStats(stock.ticker);
       const ratio = stock.percentOfIntrinsicValue == null
         ? "IV n/a"
         : `${(stock.percentOfIntrinsicValue * 100).toFixed(0)}% of IV`;
@@ -235,12 +302,20 @@ function renderStocks(sym) {
         <div class="top"><strong>${esc(stock.ticker)}</strong><span class="score">${esc(stock.score)}</span></div>
         <div class="nm stock-name">${esc(stock.company)}</div>
         <div class="stock-meta"><span class="tier">${esc(stock.tier)}</span><span>${esc(ratio)}</span></div>
-        <div class="sub">${esc(stock.sector || stock.type)}${st ? ` · ${st.last.toFixed(2)} ${pctText(st.d1)}` : " · no price data yet"}</div>
+        <div class="sub">${esc(stock.sector || stock.type)}</div>
       </a>`;
     })
     .join("");
+  const total = themes.reduce((n, th) => n + th.tickers.length, 0);
+  const tab = state.stockTab || "themes";
   app.innerHTML = `<h1>Stocks</h1>
-    <p class="note">Scores and valuation ratios are the source author's snapshot from ${esc(longDate(state.stocks.snapshotDate))}; prices update separately.</p>
+    <div class="seg" role="tablist">
+      <button role="tab" data-tab="themes" aria-selected="${tab === "themes"}" class="${tab === "themes" ? "on" : ""}">By theme <small>${themes.length}</small></button>
+      <button role="tab" data-tab="scored" aria-selected="${tab === "scored"}" class="${tab === "scored" ? "on" : ""}">Scored list <small>${stocks.length}</small></button>
+    </div>
+    <p class="note">No prices are shown on this page: they change too fast to stay accurate here. Open a chart in TradingView for live data.</p>
+    <div id="pane-scored"${tab === "scored" ? "" : " hidden"}>
+    <p class="note">Scores and valuation ratios are the source author's snapshot from ${esc(longDate(state.stocks.snapshotDate))}.</p>
     <p><a href="${BASE}data/${encodeURIComponent(state.stocks.sourceWorkbook)}" download>Download the original workbook ↗</a></p>
     <div class="stock-filters">
       <label>Search <input id="stock-search" type="search" value="${esc(state.stockQuery || "")}" placeholder="Ticker or company"></label>
@@ -249,24 +324,25 @@ function renderStocks(sym) {
     </div>
     <p class="note" id="stock-count">${stocks.filter(matches).length} of ${stocks.length} stocks</p>
     <div class="tickers stock-list">${stockCards}${stocks.some(matches) ? "" : `<p class="empty">No stocks match those filters.</p>`}</div>
-    <h2 class="theme-heading">Theme watchlists</h2>
-    ${themes
-      .map(
-        (th) => `<section class="theme"><h2>${esc(th.name)}</h2><div class="tickers">
-      ${th.tickers
-        .map((t) => {
-          const st = tickerStats(t);
-          const n = state.events.filter((e) => (e.tickers || []).includes(t)).length;
-          return `<a class="tk" href="#stocks/${esc(t)}">
-            <div class="top"><strong>${esc(t)}</strong><span class="nm">${esc(tickers[t] || "")}</span></div>
-            ${st ? `<div class="px">${st.last.toFixed(2)} ${pctText(st.d1)}</div>${sparkline(st.s)}<div class="sub">5d ${pctText(st.d5)} · ${n} event${n === 1 ? "" : "s"}</div>` : `<div class="na">no price data yet</div><div class="sub">${n} event${n === 1 ? "" : "s"}</div>`}
-          </a>`;
-        })
-        .join("")}
-    </div></section>`
-      )
-      .join("")}
-    <p class="note">Prices are daily closes. New ticker prices are fetched during the next scheduled update.</p>`;
+    </div>
+    <div id="pane-themes"${tab === "themes" ? "" : " hidden"}>
+    <p class="note">${themes.length} themes, ${total} tickers. Cap tier, leadership order and the one-line notes are editorial estimates last reviewed ${esc(longDate(state.themes.updated))}, not live data. Order inside a theme is my rough view of the leaders first. Speculative means pre-profit, tiny or high-risk.</p>
+    <div class="stock-filters">
+      <label>Find <input id="theme-search" type="search" value="${esc(state.themeQuery || "")}" placeholder="Ticker or company"></label>
+      <label>Cap tier <select id="theme-cap"><option value="">All</option>${["Large", "Mid", "Small", "Micro"].map((c) => `<option value="${c}"${state.themeCap === c ? " selected" : ""}>${c}</option>`).join("")}</select></label>
+      <label>Source <select id="theme-src"><option value="">All</option>${Object.entries(SOURCE_LABEL).map(([k, v]) => `<option value="${k}"${state.themeSrc === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+    </div>
+    <p class="note"><span id="theme-count"></span> <button type="button" class="linkbtn" id="theme-expand">Expand all</button> · <button type="button" class="linkbtn" id="theme-collapse">Collapse all</button></p>
+    <div id="themes">${themes.map(themeSection).join("")}</div>
+    </div>
+    <p class="note">Not investment advice. Check each company before acting.</p>`;
+  app.querySelectorAll("[data-tab]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.stockTab = b.dataset.tab;
+      renderStocks();
+    })
+  );
+
   const search = document.getElementById("stock-search");
   const sector = document.getElementById("stock-sector");
   const tier = document.getElementById("stock-tier");
@@ -288,27 +364,92 @@ function renderStocks(sym) {
   search.addEventListener("input", updateStockList);
   sector.addEventListener("change", updateStockList);
   tier.addEventListener("change", updateStockList);
+
+  // theme watchlists: filters + collapsible sections
+  state.openThemes ||= new Set();
+  const tSearch = document.getElementById("theme-search");
+  const tCap = document.getElementById("theme-cap");
+  const tSrc = document.getElementById("theme-src");
+  const sections = [...document.querySelectorAll("#themes details.theme")];
+  let applying = false;
+  const applyThemeFilters = () => {
+    state.themeQuery = tSearch.value;
+    state.themeCap = tCap.value;
+    state.themeSrc = tSrc.value;
+    const q = tSearch.value.trim().toLowerCase();
+    const active = Boolean(q || tCap.value || tSrc.value);
+    let shown = 0;
+    applying = true;
+    for (const d of sections) {
+      let n = 0;
+      d.querySelectorAll(".theme-card").forEach((c) => {
+        const ok = (!q || c.dataset.search.includes(q)) && (!tCap.value || c.dataset.cap === tCap.value) && (!tSrc.value || c.dataset.src === tSrc.value);
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      shown += n;
+      d.hidden = n === 0;
+      const count = d.querySelector(".th-count");
+      count.textContent = active ? `${n} of ${count.dataset.total}` : count.dataset.total;
+      d.open = active ? n > 0 : state.openThemes.has(d.dataset.id);
+    }
+    applying = false;
+    document.getElementById("theme-count").textContent = active ? `${shown} matching tickers.` : "";
+  };
+  sections.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (applying || state.themeQuery || state.themeCap || state.themeSrc) return;
+      if (d.open) state.openThemes.add(d.dataset.id);
+      else state.openThemes.delete(d.dataset.id);
+    })
+  );
+  tSearch.addEventListener("input", applyThemeFilters);
+  tCap.addEventListener("change", applyThemeFilters);
+  tSrc.addEventListener("change", applyThemeFilters);
+  document.getElementById("theme-expand").addEventListener("click", () => {
+    sections.filter((d) => !d.hidden).forEach((d) => (d.open = true));
+  });
+  document.getElementById("theme-collapse").addEventListener("click", () => {
+    sections.forEach((d) => (d.open = false));
+  });
+  applyThemeFilters();
 }
 
 function renderTicker(sym) {
   const stock = state.stocks.stocks.find((item) => item.ticker === sym);
-  const name = stock?.company || state.themes.tickers[sym] || sym;
-  const st = tickerStats(sym);
+  const info = state.themes.tickers[sym];
+  const name = stock?.company || info?.name || sym;
   const evs = state.events.filter((e) => (e.tickers || []).includes(sym)).sort((a, b) => b.date.localeCompare(a.date));
+  const nx = nextEvent(sym);
+  const inThemes = state.themes.themes.filter((th) => th.tickers.includes(sym));
   const rating = stock
     ? `<section class="card rating">
         <div class="stock-meta"><strong>Snapshot score ${esc(stock.score)}</strong><span class="tier">${esc(stock.tier)}</span></div>
         <p>${esc(stock.sector)}${stock.industry ? ` · ${esc(stock.industry)}` : ""}${stock.percentOfIntrinsicValue == null ? "" : ` · ${Math.round(stock.percentOfIntrinsicValue * 100)}% of IV`}</p>
         <p class="sub">Valuation ${esc(stock.valuation ?? "n/a")}/20 · Growth ${esc(stock.growth ?? "n/a")}/20 · Moat ${esc(stock.moat ?? "n/a")}/20 · Execution risk ${esc(stock.executionRisk ?? "n/a")}/10 · Economy ${esc(stock.economy ?? "n/a")}/30</p>
-        <p class="note">Source author's ratings; snapshot ${esc(state.stocks.snapshotDate)}. Not independent analysis or trade advice.</p>
+        <p class="note">Source author's ratings; snapshot ${esc(stock.dateUpdated || state.stocks.snapshotDate)}. Not independent analysis or trade advice.</p>
+      </section>`
+    : "";
+  const about = info || inThemes.length
+    ? `<section class="card about">
+        <div class="badges">${badges(info)}${info?.ex ? `<span class="b b-src">${esc(info.ex)}</span>` : ""}</div>
+        ${info?.note ? `<p>${esc(info.note)}</p>` : ""}
+        ${inThemes
+          .map((th) => {
+            const pos = th.tickers.indexOf(sym) + 1;
+            const etfs = (th.etfs || []).map((e) => `<span class="etf" title="${esc(state.themes.etfs?.[e]?.name || e)}">${esc(e)}</span>`).join(" ");
+            return `<p class="sub">Theme: <b>${esc(th.name)}</b> (${esc(th.maturity)})${info?.etf ? "" : ` · estimated leader order ${pos} of ${th.tickers.length}`}${etfs ? ` · Related ETFs: ${etfs}` : ""}</p>`;
+          })
+          .join("")}
+        <p class="note">Cap tier, leader order and notes are editorial estimates reviewed ${esc(longDate(state.themes.updated))}. They are not live data.</p>
       </section>`
     : "";
   app.innerHTML = `
     <p class="back"><a href="#stocks">‹ All stocks</a></p>
     <h1>${esc(sym)} <small>${esc(name)}</small></h1>
+    ${about}
     ${rating}
-    ${st ? `<div class="big"><div class="px">${st.last.toFixed(2)} ${pctText(st.d1)}</div>${sparkline(st.s, 120)}<div class="sub">as of ${esc(st.asof)} close · 5d ${pctText(st.d5)} · 1m ${pctText(st.d21)}</div></div>` : `<p class="empty">No price data yet for ${esc(sym)}. It is in the daily update list, so it appears after the next run.</p>`}
-    <h2>Events</h2>
+    <h2>Events${nx ? ` <span class="sub">next: ${esc(shortDate(nx.date))}, ${esc(nx.title)}</span>` : ""}</h2>
     ${evs.length ? evs.map(eventCard).join("") : `<p class="empty">No events recorded for ${esc(sym)} yet. Add one on the <a href="#about">Add data</a> page.</p>`}`;
 }
 
@@ -346,12 +487,12 @@ function renderAbout() {
     </section>
     <section class="card">
       <h3>Add a stock or theme</h3>
-      <p>Edit <a href="https://github.com/${REPO}/edit/main/public/data/themes.json" target="_blank" rel="noopener noreferrer">themes.json ↗</a> for theme watchlists. The scored stock list and its original workbook are in <code>public/data/stocks.json</code> and <code>public/data/Stock_Sheet_Rich.xlsx</code>. Prices for listed tickers are fetched automatically on the next update.</p>
+      <p>Edit <a href="https://github.com/${REPO}/edit/main/public/data/themes.json" target="_blank" rel="noopener noreferrer">themes.json ↗</a> for theme watchlists: each ticker has a name, cap tier, source, an optional one-line note and flags. Order inside a theme is the leadership order. The scored stock list and its original workbook are in <code>public/data/stocks.json</code> and <code>public/data/Stock_Sheet_Rich.xlsx</code>.</p>
     </section>
     <section class="card">
       <h3>Price data</h3>
-      <p>Daily closes, last update: <b>${asof}</b>. A weekday job fetches new closes after the US market shuts and commits them to <code>public/data/prices.json</code>. You can also run it by hand from the Actions tab.</p>
-      <p>Reactions are calculated in your browser from those closes, so a new event gets its numbers without any extra step.</p>
+      <p>Daily closes are kept only for the market indices and the tickers in your events, to measure reactions. Last update: <b>${asof}</b>. A weekday job fetches new closes after the US market shuts and commits them to <code>public/data/prices.json</code>. You can also run it by hand from the Actions tab.</p>
+      <p>Reactions are calculated in your browser from those closes, so a new event gets its numbers without any extra step. Stock and theme pages show no prices on purpose.</p>
     </section>
     <section class="card">
       <h3>Install on your phone</h3>
