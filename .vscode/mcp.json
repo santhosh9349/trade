@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "alphavantage-key",
+      "description": "Alpha Vantage API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "marketaux": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/marketaux-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "marketaux_mcp"],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    "alphavantage": {
+      "type": "http",
+      "url": "https://mcp.alphavantage.co/mcp?apikey=${input:alphavantage-key}"
+    }
+  }
+}
